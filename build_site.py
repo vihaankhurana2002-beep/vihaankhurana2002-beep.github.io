@@ -1,0 +1,407 @@
+"""Builds the static portfolio site (GitHub Pages) from the content below.
+Run: python3 build_site.py   ->  writes index.html, projects.html and projects/*.html
+Facts come from applications/MASTER_PROFILE.md. Edit here, rebuild, push."""
+import os, glob, html
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SITE_URL = "https://vihaankhurana2002-beep.github.io"
+EMAIL = "vihaankhurana2002@gmail.com"
+LINKEDIN = "https://www.linkedin.com/in/vihaan-khurana-ki2"
+GITHUB = "https://github.com/vihaankhurana2002-beep"
+RESUME = "resume/Vihaan%20Khurana%20-%20Resume.pdf"
+MV = '<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>'
+
+CAD = [
+    ("cycloidal-gearbox", "Cycloidal gearbox, 11:1", "Medium",
+     "A compact two-disc cycloidal reducer for a robot joint: cycloid profile from its equation, bearing fits, interference-checked assembly."),
+    ("bracket", "Machined bearing bracket", "Easy",
+     "A CNC-milled 6061 aluminium bracket for a 608 bearing, drawn to production standard with GD&T."),
+    ("snap-fit-cover", "Snap-fit moulded battery cover", "Easy",
+     "An ABS battery door designed for injection moulding: draft, even walls, ribs, a cantilever snap-fit and a tolerance stack-up."),
+]
+ENG = [
+    ("projects/fyp-condition-monitoring.html", "Robot condition monitoring (final-year project)",
+     "LSTM model of motor torque on an autonomous mobile robot, Schaeffler-NTU Joint Lab. R² 0.983; 7 experiments.", "MATLAB"),
+    (f"{GITHUB}/machining-tool-wear-doe", "Milling tool wear: DOE and Bayesian optimisation",
+     "ANOVA on NASA milling tests (2³ factorial), a Gaussian-process surrogate and the next trial to run.", "Python"),
+    (f"{GITHUB}/manufacturing-quality-secom", "Manufacturing quality: defect model and SPC",
+     "590 sensors, 1,567 semiconductor lots: drift found in 309 sensors, SPC charts and a first-article checker.", "Python"),
+]
+
+
+def nav(depth, active):
+    p = "../" * depth
+    a = lambda k: ' active' if k == active else ''
+    cad_links = "".join(f'<a href="{p}projects/{s}.html">{t}</a>' for s, t, _, _ in CAD)
+    return f'''<header class="nav"><div class="wrap">
+<a class="brand" href="{p}index.html">Vihaan <span>Khurana</span></a>
+<button class="menu-toggle" onclick="this.nextElementSibling.classList.toggle('open')">Menu</button>
+<ul>
+<li><a class="item{a('home')}" href="{p}index.html">Home</a></li>
+<li><a class="item{a('projects')}" href="{p}projects.html">Projects &#9662;</a>
+  <div class="sub">
+   <div class="grp">CAD</div>{cad_links}
+   <div class="grp">Engineering &amp; data</div>
+   <a href="{p}projects/fyp-condition-monitoring.html">Robot condition monitoring (FYP)</a>
+   <a href="{GITHUB}/machining-tool-wear-doe">Milling tool wear DOE</a>
+   <a href="{GITHUB}/manufacturing-quality-secom">Manufacturing quality (SECOM)</a>
+   <div class="grp">Design &amp; build</div>
+   <a href="{p}projects/design-and-build.html">Sketches, models and prototypes</a>
+  </div></li>
+<li><a class="item" href="{p}index.html#experience">Experience</a></li>
+<li><a class="btn small primary" href="{p}{RESUME}" target="_blank" rel="noopener">Resume</a></li>
+</ul></div></header>'''
+
+
+def page(path, title, body, active="", desc="", extra_head=""):
+    depth = path.count("/")
+    p = "../" * depth
+    doc = f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc or 'Vihaan Khurana: mechanical engineer (NTU, 2025). Design, manufacturing and data projects.')}">
+<link rel="stylesheet" href="{p}assets/site.css">{extra_head}
+</head><body>
+{nav(depth, active)}
+<main>{body}</main>
+<footer><div class="wrap"><span>&copy; 2026 Vihaan Khurana &middot; Mechanical engineer, NTU Singapore</span>
+<span><a href="mailto:{EMAIL}">Email</a> &middot; <a href="{LINKEDIN}">LinkedIn</a> &middot; <a href="{GITHUB}">GitHub</a></span></div></footer>
+</body></html>'''
+    out = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "w", encoding="utf-8").write(doc)
+
+
+ORBIT = {"cycloidal-gearbox": "-30deg 40deg auto", "bracket": "-35deg 65deg auto", "snap-cover": "-35deg 60deg auto"}
+
+
+def cad_card(slug, title, level, blurb, p=""):
+    glb = {"cycloidal-gearbox": "cycloidal-gearbox", "bracket": "bracket", "snap-fit-cover": "snap-cover"}[slug]
+    orbit = ORBIT[glb]
+    return f'''<a class="card" href="{p}projects/{slug}.html" style="color:inherit;text-decoration:none">
+<div class="media"><model-viewer src="{p}files/{glb}/{glb}.glb" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom disable-pan disable-tap shadow-intensity="0.6" exposure="1.05" camera-orbit="{orbit}"></model-viewer></div>
+<div class="body"><div><span class="tag">CAD</span><span class="tag grey">{level}</span></div>
+<h3 style="margin-top:8px">{title}</h3><p>{blurb}</p><span class="more">View project &rarr;</span></div></a>'''
+
+
+def eng_card(href, title, blurb, tool, p=""):
+    href2 = href if href.startswith("http") else p + href
+    ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+    return f'''<a class="card" href="{href2}"{ext} style="color:inherit;text-decoration:none">
+<div class="body"><div><span class="tag blue">{tool}</span></div>
+<h3 style="margin-top:8px">{title}</h3><p>{blurb}</p><span class="more">{'Code on GitHub' if ext else 'View project'} &rarr;</span></div></a>'''
+
+
+# ------------------------------------------------------------------ home
+EXPERIENCE = [
+    ("ASM International", "Manufacturing Design Intern", "Jan 2024 – Jun 2024", "Singapore · semiconductor equipment",
+     ["Wrote assembly manuals and 2D drawings that technicians follow to build the machines, with cleanroom visits.",
+      "Set up Excel lookup formulas so supervisors could check part quantities without manual counts."]),
+    ("NTU Mecatron (autonomous underwater vehicle team)", "Hardware Team Member", "Aug 2023 – Dec 2023", "Singapore · SAUVC competition",
+     ["Designed the vehicle's wiring schematics and power and communication diagrams.",
+      "Sourced and budgeted the sonar and other hardware; 3D-printed internal housings and mounts; pool-tested the hardware."]),
+    ("MAJU Robotics", "Research Hardware Intern", "May 2023 – Jul 2023", "Singapore",
+     ["Designed and prototyped a phone case with perovskite solar cells to extend battery life.",
+      "Worked on image detection with a TurtleBot and hexapod robots."]),
+    ("HP (Hewlett-Packard)", "Data Science Intern (team of 4 selected from the cohort)", "Sep 2022 – Oct 2022", "Singapore",
+     ["Cleaned and explored telemetry and support-call data from 200 HP printers in Python (pandas), and selected features for the team's models, to find what usage patterns lead to service calls."]),
+    ("Inno Schools (EdTech startup)", "Founder (part-time, alongside NTU)", "Jun 2024 – Aug 2026", "India",
+     ["Won a state seed grant of about S$14,000; ran the budget and a team of 15–20 people."]),
+]
+
+
+def home():
+    tl = "".join(f'''<div class="it"><div class="top"><span class="org">{o}</span><span class="when">{w}</span></div>
+<div class="role">{r} &middot; <span style="font-style:normal;color:var(--muted)">{loc}</span></div>
+<ul>{''.join(f'<li>{b}</li>' for b in bs)}</ul></div>''' for o, r, w, loc, bs in EXPERIENCE)
+    body = f'''
+<div class="wrap hero">
+ <div class="eyebrow">Mechanical engineer &middot; NTU Singapore, 2025</div>
+ <h1>Vihaan Khurana</h1>
+ <p class="lead">I design mechanical parts and assemblies, and use data to make manufacturing better. Internships in manufacturing design at ASM and data science at HP; projects in CAD, machining, quality and robot condition monitoring.</p>
+ <div class="actions">
+  <a class="btn primary" href="{RESUME}" target="_blank" rel="noopener">Download resume (PDF)</a>
+  <a class="btn" href="projects.html">See projects</a>
+  <a class="btn" href="mailto:{EMAIL}">Email me</a>
+ </div>
+ <div class="facts">
+  <span class="chip">B.Eng. Mechanical Engineering (Hons), NTU</span>
+  <span class="chip">Design specialisation</span>
+  <span class="chip">Relocating to Singapore &middot; available immediately</span>
+  <span class="chip">Requires EP / S Pass</span>
+ </div>
+</div>
+
+<section><div class="wrap">
+ <h2>CAD projects</h2><p class="sub-h">Drag to rotate on each project page. STEP files are free to download.</p>
+ <div class="grid g3">{''.join(cad_card(*c) for c in CAD)}</div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Engineering &amp; data projects</h2><p class="sub-h">Real data, honest results, code on GitHub.</p>
+ <div class="grid g3">{''.join(eng_card(*e) for e in ENG)}</div>
+ <p style="margin-top:16px"><a href="projects/design-and-build.html">Sketches, foam models and prototypes from NTU &rarr;</a></p>
+</div></section>
+
+<section id="education"><div class="wrap">
+ <h2>Education</h2>
+ <div class="tl" style="margin-top:16px"><div class="it">
+  <div class="top"><span class="org">Nanyang Technological University (NTU), Singapore</span><span class="when">Jan 2022 – Dec 2025</span></div>
+  <div class="role">B.Eng. Mechanical Engineering with Honours (Design specialisation) &middot; Second Major in Entrepreneurship</div>
+  <ul>
+   <li>Final-year project: condition monitoring for autonomous mobile robots, Schaeffler-NTU Joint Lab.</li>
+   <li>i-CAPS international design capstone with a South Korean partner university: ergonomic chair, 2nd of about 20–25 teams. My part: ergonomic design and electronics.</li>
+   <li>URECA undergraduate research: compared NSGA-II and SPEA2 multi-objective optimisation for logistics.</li>
+   <li>Relevant modules: Engineering Graphics, Machine Element Design, Fluid Mechanics, Thermodynamics.</li>
+  </ul></div></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+ <h2>Experience</h2>
+ <div class="tl" style="margin-top:16px">{tl}</div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+ <h2>Skills</h2>
+ <dl class="skills" style="margin-top:14px">
+  <dt>CAD &amp; design</dt><dd>SolidWorks, Fusion 360, 2D drawings and GD&amp;T, design for manufacture (moulding, machining), 3D printing</dd>
+  <dt>Analysis</dt><dd>ANSYS, MATLAB, Python (pandas, scikit-learn, statsmodels), SQL, Excel</dd>
+  <dt>Methods</dt><dd>Design of experiments, ANOVA, SPC, tolerance stack-up, Bayesian optimisation, cross-validation</dd>
+  <dt>Languages</dt><dd>English, Hindi</dd>
+  <dt>Outside work</dt><dd>Badminton (university mixed doubles gold), trekking and skiing, guitar</dd>
+ </dl>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <h2>Contact</h2>
+ <p class="sub-h">Open to mechanical design, manufacturing, process and quality engineering roles in Singapore.</p>
+ <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap">
+  <a class="btn primary" href="mailto:{EMAIL}">{EMAIL}</a>
+  <a class="btn" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="btn" href="{GITHUB}" target="_blank" rel="noopener">GitHub</a>
+ </div>
+</div></section>'''
+    page("index.html", "Vihaan Khurana · Mechanical Engineer", body, "home", extra_head=MV)
+
+
+def projects():
+    body = f'''<div class="wrap"><div class="crumb">Projects</div>
+<div class="phead"><h1>Projects</h1><p class="lead">CAD work with downloadable models, engineering and data projects with code, and hands-on design work from NTU.</p></div></div>
+<section><div class="wrap"><h2>CAD</h2><p class="sub-h">Modelled in Fusion 360; every model is also a STEP file that opens in SolidWorks, Creo or any CAD tool.</p>
+<div class="grid g3">{''.join(cad_card(*c) for c in CAD)}</div></div></section>
+<section><div class="wrap"><h2>Engineering &amp; data</h2><p class="sub-h">Real data, honest results.</p>
+<div class="grid g3">{''.join(eng_card(*e) for e in ENG)}</div></div></section>
+<section><div class="wrap"><h2>Design &amp; build</h2>
+<div class="grid g3">{eng_card('projects/design-and-build.html','Sketches, models and prototypes','Foam ergonomic models, sculpture, electronics prototypes and robotics hardware from NTU.','Hands-on')}
+{eng_card('projects/design-and-build.html#icaps','i-CAPS ergonomic chair (2nd place)','International capstone with a South Korean partner university; my part was ergonomic design and electronics.','Team design')}
+{eng_card('projects/design-and-build.html#robotics','Underwater and mobile robots','NTU Mecatron AUV hardware; image detection on TurtleBot and hexapod robots at MAJU Robotics.','Robotics')}</div></div></section>'''
+    page("projects.html", "Projects · Vihaan Khurana", body, "projects", extra_head=MV)
+
+
+# ------------------------------------------------------------ CAD pages
+def cad_page(slug, title, lead, glb, imgs, spec_rows, design_html, gdt_rows, files, status_note):
+    spec = "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in spec_rows)
+    gdt = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in gdt_rows)
+    fl = "".join(f'<a href="../files/{f}" download>{n} <span>{d}</span></a>' for f, n, d in files)
+    orbit = ORBIT[glb]
+    figs = "".join(f'<img src="../assets/cad/{i}" alt="{title} preview">' for i in imgs)
+    body = f'''<div class="wrap">
+<div class="crumb"><a href="../projects.html">Projects</a> / CAD</div>
+<div class="phead"><span class="tag">CAD</span><h1>{title}</h1><p class="lead">{lead}</p></div>
+<div class="viewer"><model-viewer src="../files/{glb}/{glb}.glb" camera-controls auto-rotate rotation-per-second="14deg" shadow-intensity="0.7" exposure="1.05" camera-orbit="{orbit}" alt="{title} 3D model"></model-viewer></div>
+<p class="hint">Drag to rotate, scroll to zoom.</p>
+{status_note}
+<div class="cols">
+ <div>{design_html}
+  <h3 style="margin-top:22px">Drawing and GD&amp;T</h3>
+  <table class="spec"><tr><th>Feature</th><th>Callout</th><th>Why</th></tr>{gdt}</table>
+ </div>
+ <div>
+  <div class="box"><h3>Specification</h3><table class="spec">{spec}</table></div>
+  <div class="box files" style="margin-top:16px"><h3>Files</h3>{fl}</div>
+ </div>
+</div>
+<div class="figrow">{figs}</div>
+</div>'''
+    page(f"projects/{slug}.html", f"{title} · Vihaan Khurana", body, "projects", desc=lead, extra_head=MV)
+
+
+WIP = '<div class="note"><b>In progress:</b> drawing PDF, render and animation are being finished in Fusion 360. The 3D model and STEP files are ready.</div>'
+
+
+def gearbox_page():
+    design = '''<h3>What it is</h3>
+<p>A cycloidal drive turns a fast input into a slow, high-torque output in a short, stiff package, which is why robot arms use them in their joints. An eccentric cam on the input shaft makes a lobed disc wobble around a ring of 12 pins. Each turn of the input moves the disc back by one lobe, so the output turns 1/11 of a turn the other way: an 11:1 reduction in a gearbox only about 35 mm tall.</p>
+<h3>Design decisions</h3>
+<ul>
+<li><b>Profile from the equation, not by eye.</b> The 11-lobe disc is generated from the cycloid equations (pin circle radius R = 40 mm, pin radius 3 mm, eccentricity e = 1.5 mm, 12 pins), with the pin radius offset by 0.15 mm so the disc does not bind.</li>
+<li><b>Two discs, 180&deg; apart.</b> One disc alone shakes the shaft. The second disc sits on a cam on the opposite side and its lobes are turned half a lobe (180&deg;/11) so both mesh with the same pins and the forces balance.</li>
+<li><b>Output holes = pin + 2e.</b> The six 6 mm output pins pass through 9 mm holes (6 + 2 &times; 1.5), so the disc can wobble while still turning the output plate.</li>
+<li><b>Standard bearings drive the sizes.</b> Each disc runs on a 6804 bearing (20 &times; 32 &times; 7 mm), so the disc is 7 mm thick and the cams are 20 mm in diameter.</li>
+<li><b>Checked for clashes.</b> Every pair of parts in the assembly was checked for overlap (zero interference volume).</li>
+</ul>'''
+    spec = [("Ratio", "11 : 1 (output turns opposite to input)"), ("Ring pins", "12 &times; &Oslash;6 mm on &Oslash;80 mm"),
+            ("Eccentricity", "1.5 mm"), ("Discs", "2 &times; 7 mm, 11 lobes, 180&deg; apart"),
+            ("Bearings", "6804 (20 &times; 32 &times; 7) on each cam"), ("Output", "6 &times; &Oslash;6 pins through &Oslash;9 holes on &Oslash;52"),
+            ("Envelope", "&Oslash;112 &times; ~35 mm"), ("Material", "Discs and pins: steel or PETG for a printed prototype")]
+    gdt = [("Disc bearing bore &Oslash;32", "&Oslash;32 H7; datum A", "Press fit for the 6804 outer ring"),
+           ("Cam &Oslash;20", "&Oslash;20 k6", "Light interference with the bearing inner ring"),
+           ("6&times; output holes &Oslash;9", "Position &Oslash;0.03 to A", "Uneven holes would load one pin"),
+           ("12&times; pin holes in ring", "Position &Oslash;0.02 to the housing bore", "Pin circle sets backlash"),
+           ("Disc faces", "Parallelism 0.02", "Stops the two discs rubbing")]
+    files = [("cycloidal-gearbox/cycloidal_gearbox_assembly.step", "Full assembly (STEP)", "6 MB"),
+             ("cycloidal-gearbox/disc_1.step", "Cycloid disc (STEP)", "3 MB"),
+             ("cycloidal-gearbox/housing.step", "Housing (STEP)", "30 KB"),
+             ("cycloidal-gearbox/output_plate.step", "Output plate (STEP)", "40 KB"),
+             ("cycloidal-gearbox/input_shaft.step", "Input shaft with cams (STEP)", "25 KB")]
+    cad_page("cycloidal-gearbox", "Cycloidal gearbox, 11:1",
+             "A compact two-disc cycloidal reducer for a robot joint, designed from the cycloid equation and checked for clashes.",
+             "cycloidal-gearbox", ["cycloidal-gearbox-disc.png"], spec, design, gdt, files, WIP)
+
+
+def bracket_page():
+    design = '''<h3>What it is</h3>
+<p>An L-shaped aluminium bracket that holds a 608 bearing for a shaft, bolted to a plate with four M6 screws. Simple on purpose: the point is a drawing a machinist could quote and make without asking a question.</p>
+<h3>Design decisions</h3>
+<ul>
+<li><b>Datums follow how it is held and used.</b> A = the bolted base face, B = the back of the upright, C = one side face. The bore is located from the faces that locate the part in the machine.</li>
+<li><b>Bore at H7 for the bearing.</b> The 608 bearing (22 mm OD) needs a controlled fit, so the bore gets H7 and Ra 1.6; everything else is ISO 2768-m general tolerance.</li>
+<li><b>Gussets for stiffness.</b> Two 6 mm triangular gussets stop the upright bending when the shaft is loaded.</li>
+<li><b>Clearance holes, not tight holes.</b> M6 bolts go through 6.6 mm holes with a position tolerance of &Oslash;0.2, which still assembles in the worst case.</li>
+<li><b>Machinable in two set-ups</b> on a 3-axis mill, with no undercuts.</li>
+</ul>'''
+    spec = [("Material", "6061-T6 aluminium, clear anodised"), ("Size", "80 &times; 50 &times; 62 mm, 8 mm walls"),
+            ("Bearing", "608 (8 &times; 22 &times; 7) in &Oslash;22 H7 bore"), ("Mounting", "4 &times; M6 on a 64 &times; 24 pattern"),
+            ("Cover holes", "4 &times; M4 on a 32 mm square"), ("General tolerance", "ISO 2768-m"), ("Process", "3-axis CNC milling")]
+    gdt = [("Base face", "Datum A; flatness 0.02", "Sits flat on the mounting plate"),
+           ("Upright back face", "Datum B; perpendicularity 0.03 to A", "Keeps the shaft parallel to the base"),
+           ("&Oslash;22 bore", "&Oslash;22 H7, position &Oslash;0.02 to A|B|C, Ra 1.6", "Bearing fit and shaft location"),
+           ("4&times; &Oslash;6.6 thru", "Position &Oslash;0.2 to A|B|C", "Bolts always fit"),
+           ("4&times; M4-6H", "Position &Oslash;0.1 to the bore", "Bearing cover lines up")]
+    files = [("bracket/bearing_bracket.step", "Bracket (STEP)", "100 KB"), ("bracket/bearing_bracket.stl", "Bracket (STL)", "160 KB")]
+    cad_page("bracket", "Machined bearing bracket",
+             "A CNC-milled 6061 aluminium bracket for a 608 bearing, drawn to production standard with GD&amp;T.",
+             "bracket", [], spec, design, gdt, files, WIP)
+
+
+def cover_page():
+    design = '''<h3>What it is</h3>
+<p>A battery-compartment door in ABS, the kind on a remote or a handheld meter. Two tabs hook in at one end and a cantilever snap-fit latches at the other. Small, but it has every moulding rule in it.</p>
+<h3>Design decisions</h3>
+<ul>
+<li><b>Even walls.</b> 1.8 mm plate and 1.5 mm skirt; ribs are 1.0 mm (about 55% of the wall) so they don't leave sink marks on the top face.</li>
+<li><b>1&deg; draft</b> on the skirt so the part releases from the mould; rounded corners for flow.</li>
+<li><b>Snap-fit sized by strain.</b> Cantilever beam 11 mm long, 1.4 mm thick, with a 1.0 mm hook. To pass the opening the beam bends y = 0.75 mm (1.0 hook minus 0.25 clearance). Strain &epsilon; = 1.5&middot;y&middot;t / L&sup2; = 1.5 &times; 0.75 &times; 1.4 / 11&sup2; = 1.3% (1.7% even if it bent the full 1.0 mm), under the roughly 2.5% design guides allow for ABS. A 9 mm beam would reach 2.6%, so the beam was lengthened.</li>
+<li><b>Latch stack-up.</b> The hook's catch face sits 8.4 mm below the cover; the deck is 8.2 mm thick. Nominal play 0.20 mm. With &plusmn;0.10 mm on each: worst case 0 to 0.40 mm (always latches, never rattles more than 0.4 mm); statistical (RSS) 0.06 to 0.34 mm.</li>
+<li><b>Side clearance.</b> The opening is the skirt size + 0.25 mm per side, so the cover drops in even at the tolerance limits.</li>
+</ul>'''
+    spec = [("Material", "ABS, injection moulded"), ("Size", "62 &times; 34 mm, plate 1.8 mm"),
+            ("Skirt", "1.5 mm wall, 4 mm deep, 1&deg; draft"), ("Ribs", "1.0 mm (~55% of wall)"),
+            ("Snap-fit", "Beam 11 &times; 1.4 &times; 8 mm, hook 1.0 mm, strain 1.3%"),
+            ("Latch play", "0.20 nominal; 0–0.40 worst case"), ("Mating part", "8.2 mm deck, 0.25 mm clearance per side")]
+    gdt = [("Plate underside", "Datum A; flatness 0.15", "Seals evenly on the deck"),
+           ("Hinge tabs", "Datum B", "The cover pivots on them"),
+           ("Hook catch face", "8.4 &plusmn;0.10 from A", "Sets the latch play (stack-up)"),
+           ("Skirt outline", "Profile 0.20 to A|B", "Drop-in fit in the opening"),
+           ("Snap beam", "1.4 &plusmn;0.05 thick", "Thickness drives strain and force")]
+    files = [("snap-cover/cover_assembly.step", "Cover + deck assembly (STEP)", "300 KB"),
+             ("snap-cover/battery_cover.step", "Battery cover (STEP)", "270 KB"),
+             ("snap-cover/mating_frame.step", "Mating deck (STEP)", "30 KB")]
+    cad_page("snap-fit-cover", "Snap-fit moulded battery cover",
+             "An ABS battery door designed for injection moulding: draft, even walls, ribs, a cantilever snap-fit sized by strain, and a latch tolerance stack-up.",
+             "snap-cover", ["snap-cover-underside.png"], spec, design, gdt, files, WIP)
+
+
+def fyp_page():
+    body = f'''<div class="wrap">
+<div class="crumb"><a href="../projects.html">Projects</a> / Engineering &amp; data</div>
+<div class="phead"><span class="tag blue">MATLAB</span><h1>Condition monitoring for autonomous mobile robots</h1>
+<p class="lead">Final-year project, Schaeffler-NTU Joint Lab (AY2024/25). An LSTM model that predicts a robot's motor torque from its drivetrain signals, as a base for spotting faults.</p></div>
+<div class="cols" style="margin-top:20px"><div>
+<h3>What I did</h3>
+<ul>
+<li>Trained an LSTM in MATLAB on 18,960 telemetry samples from the lab's omnidirectional robot (force, wheel acceleration, brake torque, motor speed, current, voltage), with a chronological 60/20/20 split.</li>
+<li>Added a physics-derived torque input from earlier lab work: test R&sup2; rose from 0.941 to 0.983.</li>
+<li>Ran 7 experiments: baseline, without the physics input, noisy labels, drop-one-feature ablation, leave-one-speed-out, fault injection on voltage and speed, and a CNN-LSTM hybrid (R&sup2; 0.911, worse than the plain LSTM).</li>
+<li>Built a MATLAB GUI for live RS485 telemetry and plots on the lab platform.</li>
+</ul>
+<h3>What I learned</h3>
+<ul>
+<li>The model failed on an unseen high-speed regime, so it needs training data across the full speed range before it can be trusted.</li>
+<li>Residuals shifted when faults were injected, but the alarm thresholds need tuning before this works as a detector.</li>
+</ul></div>
+<div><div class="box"><h3>Numbers</h3><table class="spec">
+<tr><th>Test R&sup2;</th><td>0.983 (RMSE 0.028)</td></tr>
+<tr><th>Without physics input</th><td>0.941</td></tr>
+<tr><th>Samples</th><td>18,960</td></tr>
+<tr><th>Model</th><td>LSTM (96 units) &rarr; FC 64 &rarr; FC 1</td></tr>
+<tr><th>Tools</th><td>MATLAB Deep Learning Toolbox</td></tr></table>
+<a class="btn small" href="{GITHUB}/amr-condition-monitoring-lstm" target="_blank" rel="noopener">Code and report on GitHub</a></div></div></div></div>'''
+    page("projects/fyp-condition-monitoring.html", "Robot condition monitoring · Vihaan Khurana", body, "projects")
+
+
+OLD_CAPTIONS = {
+    "img_07": "Game controller ergonomic study, shaped in foam",
+    "img_01": "Foam form study for a handheld product",
+    "img_06": "Arduino electronics prototype",
+    "img_08": "Mechanism prototypes in the workshop",
+    "img_02": "Underwater vehicle hardware",
+    "img_03": "Image detection testing",
+    "img_09": "Robot car project showcase",
+    "img_04": "Sculpture work in progress: watch parts and coins",
+    "img_05": "&ldquo;Time Flies at the Seaside&rdquo;, finished sculpture",
+    "img_11": "Painted foam controller model",
+    "img_14": "Foam model checked against a real controller",
+    "img_12": "White form models of product concepts",
+    "img_15": "Curved form model",
+    "img_10": "Mobile robot car with its electronics",
+    "img_13": "Sculpture work in progress",
+}
+VID_CAPTIONS = {
+    "d8ba899fb68e49f8baa485d0aff10440": "Tabletop football game mechanism",
+    "26cc4bcdcfec4e53ba0ecc819f663317": "Line-following robot car",
+    "b459de23ef654a2c81b53e3a103e7d0b": "Robot car on the test track",
+    "598c18b4668843ed9e6ef8de6cdf0040": "Robot car outdoor run",
+    "a3f63adad848410ba02e0642380f789a": "Spinning brass mechanism",
+    "c7061dbeed8d4e739df7faea1127bea4": "Building a prototype in the workshop",
+    "7ee2293d3d9e4bf588ef8ed8705e1e12": "Workshop session",
+}
+
+
+def design_build():
+    olddir = os.path.join(ROOT, "assets", "old")
+    imgs = sorted(f for f in os.listdir(olddir) if f.startswith("img_") and f.endswith((".jpg", ".png")))
+    vids = sorted(f for f in os.listdir(olddir) if f.startswith("vid_") and f.endswith(".mp4") and os.path.getsize(os.path.join(olddir, f)) > 10000)
+    order = [k for k in OLD_CAPTIONS] + [os.path.splitext(f)[0] for f in imgs if os.path.splitext(f)[0] not in OLD_CAPTIONS]
+    figs = []
+    for k in order:
+        f = next((x for x in imgs if x.startswith(k + ".")), None)
+        if not f:
+            continue
+        figs.append(f'<figure><img loading="lazy" src="../assets/old/{f}" alt="{OLD_CAPTIONS.get(k, "NTU design work")}"><figcaption>{OLD_CAPTIONS.get(k, "NTU design work")}</figcaption></figure>')
+    vids = sorted(vids, key=lambda v: list(VID_CAPTIONS).index(v[4:-4]) if v[4:-4] in VID_CAPTIONS else 99)
+    vfigs = []
+    for v in vids:
+        poster = v.replace("vid_", "poster_").replace(".mp4", ".jpg")
+        vfigs.append(f'<figure><video controls preload="none" playsinline poster="../assets/old/{poster}" src="../assets/old/{v}"></video><figcaption>{VID_CAPTIONS.get(v[4:-4], "Prototype video")}</figcaption></figure>')
+    body = f'''<div class="wrap">
+<div class="crumb"><a href="../projects.html">Projects</a> / Design &amp; build</div>
+<div class="phead"><span class="tag grey">Hands-on</span><h1>Sketches, models and prototypes</h1>
+<p class="lead">Physical design work from NTU: foam and clay ergonomic models, electronics prototypes, robotics hardware and sculpture.</p></div>
+<h2 id="icaps" style="margin-top:26px">i-CAPS ergonomic chair &middot; 2nd place</h2>
+<p>NTU team in an international capstone with a South Korean partner university (Jan–Aug 2024). We designed an ergonomic chair and placed 2nd of about 20–25 teams from Korea, Taiwan, Malaysia and Singapore. My part was the ergonomic design and the electronics.</p>
+<h2 id="robotics" style="margin-top:22px">Robotics</h2>
+<p><b>NTU Mecatron (2023):</b> wiring schematics and power and communication diagrams for an autonomous underwater vehicle; sourced the sonar; 3D-printed housings and mounts; pool testing. <b>MAJU Robotics (2023):</b> a perovskite solar-cell phone case prototype, and image detection on TurtleBot and hexapod robots.</p>
+<h2 style="margin-top:22px">Videos</h2>
+<div class="gallery" style="margin-top:12px">{''.join(vfigs)}</div>
+<h2 style="margin-top:26px">Photos</h2>
+<div class="gallery" style="margin-top:12px">{''.join(figs)}</div>
+</div>'''
+    page("projects/design-and-build.html", "Design & build · Vihaan Khurana", body, "projects")
+
+
+if __name__ == "__main__":
+    home(); projects(); gearbox_page(); bracket_page(); cover_page(); fyp_page(); design_build()
+    open(os.path.join(ROOT, ".nojekyll"), "w").close()
+    print("built")

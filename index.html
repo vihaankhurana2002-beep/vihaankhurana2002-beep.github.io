@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vihaan Khurana · Mechanical Engineer</title>
+<meta name="description" content="Vihaan Khurana: mechanical engineer (NTU, 2025). Design, manufacturing and data projects.">
+<link rel="stylesheet" href="assets/site.css"><script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head><body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html">Vihaan <span>Khurana</span></a>
+<button class="menu-toggle" onclick="this.nextElementSibling.classList.toggle('open')">Menu</button>
+<ul>
+<li><a class="item active" href="index.html">Home</a></li>
+<li><a class="item" href="projects.html">Projects &#9662;</a>
+  <div class="sub">
+   <div class="grp">CAD</div><a href="projects/cycloidal-gearbox.html">Cycloidal gearbox, 11:1</a><a href="projects/bracket.html">Machined bearing bracket</a><a href="projects/snap-fit-cover.html">Snap-fit moulded battery cover</a>
+   <div class="grp">Engineering &amp; data</div>
+   <a href="projects/fyp-condition-monitoring.html">Robot condition monitoring (FYP)</a>
+   <a href="https://github.com/vihaankhurana2002-beep/machining-tool-wear-doe">Milling tool wear DOE</a>
+   <a href="https://github.com/vihaankhurana2002-beep/manufacturing-quality-secom">Manufacturing quality (SECOM)</a>
+   <div class="grp">Design &amp; build</div>
+   <a href="projects/design-and-build.html">Sketches, models and prototypes</a>
+  </div></li>
+<li><a class="item" href="index.html#experience">Experience</a></li>
+<li><a class="btn small primary" href="resume/Vihaan%20Khurana%20-%20Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+</ul></div></header>
+<main>
+<div class="wrap hero">
+ <div class="eyebrow">Mechanical engineer &middot; NTU Singapore, 2025</div>
+ <h1>Vihaan Khurana</h1>
+ <p class="lead">I design mechanical parts and assemblies, and use data to make manufacturing better. Internships in manufacturing design at ASM and data science at HP; projects in CAD, machining, quality and robot condition monitoring.</p>
+ <div class="actions">
+  <a class="btn primary" href="resume/Vihaan%20Khurana%20-%20Resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a>
+  <a class="btn" href="projects.html">See projects</a>
+  <a class="btn" href="mailto:vihaankhurana2002@gmail.com">Email me</a>
+ </div>
+ <div class="facts">
+  <span class="chip">B.Eng. Mechanical Engineering (Hons), NTU</span>
+  <span class="chip">Design specialisation</span>
+  <span class="chip">Relocating to Singapore &middot; available immediately</span>
+  <span class="chip">Requires EP / S Pass</span>
+ </div>
+</div>
+
+<section><div class="wrap">
+ <h2>CAD projects</h2><p class="sub-h">Drag to rotate on each project page. STEP files are free to download.</p>
+ <div class="grid g3"><a class="card" href="projects/cycloidal-gearbox.html" style="color:inherit;text-decoration:none">
+<div class="media"><model-viewer src="files/cycloidal-gearbox/cycloidal-gearbox.glb" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom disable-pan disable-tap shadow-intensity="0.6" exposure="1.05" camera-orbit="-30deg 40deg auto"></model-viewer></div>
+<div class="body"><div><span class="tag">CAD</span><span class="tag grey">Medium</span></div>
+<h3 style="margin-top:8px">Cycloidal gearbox, 11:1</h3><p>A compact two-disc cycloidal reducer for a robot joint: cycloid profile from its equation, bearing fits, interference-checked assembly.</p><span class="more">View project &rarr;</span></div></a><a class="card" href="projects/bracket.html" style="color:inherit;text-decoration:none">
+<div class="media"><model-viewer src="files/bracket/bracket.glb" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom disable-pan disable-tap shadow-intensity="0.6" exposure="1.05" camera-orbit="-35deg 65deg auto"></model-viewer></div>
+<div class="body"><div><span class="tag">CAD</span><span class="tag grey">Easy</span></div>
+<h3 style="margin-top:8px">Machined bearing bracket</h3><p>A CNC-milled 6061 aluminium bracket for a 608 bearing, drawn to production standard with GD&T.</p><span class="more">View project &rarr;</span></div></a><a class="card" href="projects/snap-fit-cover.html" style="color:inherit;text-decoration:none">
+<div class="media"><model-viewer src="files/snap-cover/snap-cover.glb" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom disable-pan disable-tap shadow-intensity="0.6" exposure="1.05" camera-orbit="-35deg 60deg auto"></model-viewer></div>
+<div class="body"><div><span class="tag">CAD</span><span class="tag grey">Easy</span></div>
+<h3 style="margin-top:8px">Snap-fit moulded battery cover</h3><p>An ABS battery door designed for injection moulding: draft, even walls, ribs, a cantilever snap-fit and a tolerance stack-up.</p><span class="more">View project &rarr;</span></div></a></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Engineering &amp; data projects</h2><p class="sub-h">Real data, honest results, code on GitHub.</p>
+ <div class="grid g3"><a class="card" href="projects/fyp-condition-monitoring.html" style="color:inherit;text-decoration:none">
+<div class="body"><div><span class="tag blue">MATLAB</span></div>
+<h3 style="margin-top:8px">Robot condition monitoring (final-year project)</h3><p>LSTM model of motor torque on an autonomous mobile robot, Schaeffler-NTU Joint Lab. R² 0.983; 7 experiments.</p><span class="more">View project &rarr;</span></div></a><a class="card" href="https://github.com/vihaankhurana2002-beep/machining-tool-wear-doe" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+<div class="body"><div><span class="tag blue">Python</span></div>
+<h3 style="margin-top:8px">Milling tool wear: DOE and Bayesian optimisation</h3><p>ANOVA on NASA milling tests (2³ factorial), a Gaussian-process surrogate and the next trial to run.</p><span class="more">Code on GitHub &rarr;</span></div></a><a class="card" href="https://github.com/vihaankhurana2002-beep/manufacturing-quality-secom" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+<div class="body"><div><span class="tag blue">Python</span></div>
+<h3 style="margin-top:8px">Manufacturing quality: defect model and SPC</h3><p>590 sensors, 1,567 semiconductor lots: drift found in 309 sensors, SPC charts and a first-article checker.</p><span class="more">Code on GitHub &rarr;</span></div></a></div>
+ <p style="margin-top:16px"><a href="projects/design-and-build.html">Sketches, foam models and prototypes from NTU &rarr;</a></p>
+</div></section>
+
+<section id="education"><div class="wrap">
+ <h2>Education</h2>
+ <div class="tl" style="margin-top:16px"><div class="it">
+  <div class="top"><span class="org">Nanyang Technological University (NTU), Singapore</span><span class="when">Jan 2022 – Dec 2025</span></div>
+  <div class="role">B.Eng. Mechanical Engineering with Honours (Design specialisation) &middot; Second Major in Entrepreneurship</div>
+  <ul>
+   <li>Final-year project: condition monitoring for autonomous mobile robots, Schaeffler-NTU Joint Lab.</li>
+   <li>i-CAPS international design capstone with a South Korean partner university: ergonomic chair, 2nd of about 20–25 teams. My part: ergonomic design and electronics.</li>
+   <li>URECA undergraduate research: compared NSGA-II and SPEA2 multi-objective optimisation for logistics.</li>
+   <li>Relevant modules: Engineering Graphics, Machine Element Design, Fluid Mechanics, Thermodynamics.</li>
+  </ul></div></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+ <h2>Experience</h2>
+ <div class="tl" style="margin-top:16px"><div class="it"><div class="top"><span class="org">ASM International</span><span class="when">Jan 2024 – Jun 2024</span></div>
+<div class="role">Manufacturing Design Intern &middot; <span style="font-style:normal;color:var(--muted)">Singapore · semiconductor equipment</span></div>
+<ul><li>Wrote assembly manuals and 2D drawings that technicians follow to build the machines, with cleanroom visits.</li><li>Set up Excel lookup formulas so supervisors could check part quantities without manual counts.</li></ul></div><div class="it"><div class="top"><span class="org">NTU Mecatron (autonomous underwater vehicle team)</span><span class="when">Aug 2023 – Dec 2023</span></div>
+<div class="role">Hardware Team Member &middot; <span style="font-style:normal;color:var(--muted)">Singapore · SAUVC competition</span></div>
+<ul><li>Designed the vehicle's wiring schematics and power and communication diagrams.</li><li>Sourced and budgeted the sonar and other hardware; 3D-printed internal housings and mounts; pool-tested the hardware.</li></ul></div><div class="it"><div class="top"><span class="org">MAJU Robotics</span><span class="when">May 2023 – Jul 2023</span></div>
+<div class="role">Research Hardware Intern &middot; <span style="font-style:normal;color:var(--muted)">Singapore</span></div>
+<ul><li>Designed and prototyped a phone case with perovskite solar cells to extend battery life.</li><li>Worked on image detection with a TurtleBot and hexapod robots.</li></ul></div><div class="it"><div class="top"><span class="org">HP (Hewlett-Packard)</span><span class="when">Sep 2022 – Oct 2022</span></div>
+<div class="role">Data Science Intern (team of 4 selected from the cohort) &middot; <span style="font-style:normal;color:var(--muted)">Singapore</span></div>
+<ul><li>Cleaned and explored telemetry and support-call data from 200 HP printers in Python (pandas), and selected features for the team's models, to find what usage patterns lead to service calls.</li></ul></div><div class="it"><div class="top"><span class="org">Inno Schools (EdTech startup)</span><span class="when">Jun 2024 – Aug 2026</span></div>
+<div class="role">Founder (part-time, alongside NTU) &middot; <span style="font-style:normal;color:var(--muted)">India</span></div>
+<ul><li>Won a state seed grant of about S$14,000; ran the budget and a team of 15–20 people.</li></ul></div></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+ <h2>Skills</h2>
+ <dl class="skills" style="margin-top:14px">
+  <dt>CAD &amp; design</dt><dd>SolidWorks, Fusion 360, 2D drawings and GD&amp;T, design for manufacture (moulding, machining), 3D printing</dd>
+  <dt>Analysis</dt><dd>ANSYS, MATLAB, Python (pandas, scikit-learn, statsmodels), SQL, Excel</dd>
+  <dt>Methods</dt><dd>Design of experiments, ANOVA, SPC, tolerance stack-up, Bayesian optimisation, cross-validation</dd>
+  <dt>Languages</dt><dd>English, Hindi</dd>
+  <dt>Outside work</dt><dd>Badminton (university mixed doubles gold), trekking and skiing, guitar</dd>
+ </dl>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <h2>Contact</h2>
+ <p class="sub-h">Open to mechanical design, manufacturing, process and quality engineering roles in Singapore.</p>
+ <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap">
+  <a class="btn primary" href="mailto:vihaankhurana2002@gmail.com">vihaankhurana2002@gmail.com</a>
+  <a class="btn" href="https://www.linkedin.com/in/vihaan-khurana-ki2" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="btn" href="https://github.com/vihaankhurana2002-beep" target="_blank" rel="noopener">GitHub</a>
+ </div>
+</div></section></main>
+<footer><div class="wrap"><span>&copy; 2026 Vihaan Khurana &middot; Mechanical engineer, NTU Singapore</span>
+<span><a href="mailto:vihaankhurana2002@gmail.com">Email</a> &middot; <a href="https://www.linkedin.com/in/vihaan-khurana-ki2">LinkedIn</a> &middot; <a href="https://github.com/vihaankhurana2002-beep">GitHub</a></span></div></footer>
+</body></html>
