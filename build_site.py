@@ -41,12 +41,22 @@ def nav(depth, active):
 <li><a class="item{a('projects')}" href="{p}projects.html">Projects &#9662;</a>
   <div class="sub">
    <div class="grp">CAD</div>{cad_links}
-   <div class="grp">Engineering &amp; data</div>
+   <div class="grp">Engineering</div>
    <a href="{p}projects/fyp-condition-monitoring.html">Robot condition monitoring (FYP)</a>
-   <a href="{GITHUB}/machining-tool-wear-doe">Milling tool wear DOE</a>
-   <a href="{GITHUB}/manufacturing-quality-secom">Manufacturing quality (SECOM)</a>
-   <div class="grp">Design &amp; build</div>
-   <a href="{p}projects/design-and-build.html">Sketches, models and prototypes</a>
+  </div></li>
+<li><a class="item{a('protos')}" href="{p}projects/design-and-build.html">Prototypes &amp; Photos &#9662;</a>
+  <div class="sub">
+   <a href="{p}projects/design-and-build.html#icaps">i-CAPS posture-sensing chair</a>
+   <a href="{p}projects/design-and-build.html#robotics">Underwater robot (Mecatron)</a>
+   <a href="{p}projects/design-and-build.html#videos">Prototype videos</a>
+   <a href="{p}projects/design-and-build.html#photos">Photos: models, sketches, workshop</a>
+  </div></li>
+<li><a class="item" href="{GITHUB}" target="_blank" rel="noopener">GitHub &#9662;</a>
+  <div class="sub">
+   <a href="{GITHUB}/manufacturing-quality-secom" target="_blank" rel="noopener">Manufacturing quality (SECOM)</a>
+   <a href="{GITHUB}/machining-tool-wear-doe" target="_blank" rel="noopener">Milling tool wear DOE</a>
+   <a href="{GITHUB}/amr-condition-monitoring-lstm" target="_blank" rel="noopener">Robot condition monitoring (FYP)</a>
+   <a href="{GITHUB}" target="_blank" rel="noopener">All repositories &rarr;</a>
   </div></li>
 <li><a class="item" href="{p}index.html#experience">Experience</a></li>
 <li><a class="btn small primary" href="{p}{RESUME}" target="_blank" rel="noopener">Resume</a></li>
@@ -96,7 +106,7 @@ def eng_card(href, title, blurb, tool, p=""):
 # ------------------------------------------------------------------ home
 EXPERIENCE = [
     ("ASM International", "Manufacturing Design Intern", "Jan 2024 – Jun 2024", "Singapore · semiconductor equipment",
-     ["Wrote assembly manuals and 2D drawings that technicians follow to build the machines, with cleanroom visits.",
+     ["Wrote assembly manuals, working from engineering drawings, that technicians follow to build the machines, with cleanroom visits.",
       "Set up Excel lookup formulas so supervisors could check part quantities without manual counts."]),
     ("NTU Mecatron (autonomous underwater vehicle team)", "Hardware Team Member", "Aug 2023 – Dec 2023", "Singapore · SAUVC competition",
      ["Drew the wiring schematic in EasyEDA (Arduino Mega, 8 thruster ESCs, I2C depth sensor, Jetson TX2, 3S/4S LiPo power) and owned the external cabling and component housings.", "Sourced and budgeted the sonar and other hardware; pool-tested the hardware."]),
@@ -164,7 +174,7 @@ def home():
 <section id="skills"><div class="wrap">
  <h2>Skills</h2>
  <dl class="skills" style="margin-top:14px">
-  <dt>CAD &amp; design</dt><dd>SolidWorks, Fusion 360, 2D drawings and GD&amp;T, design for manufacture (moulding, machining), 3D printing</dd>
+  <dt>CAD &amp; design</dt><dd>SolidWorks, Fusion 360, reading drawings and GD&amp;T, design for manufacture (moulding, machining), 3D printing</dd>
   <dt>Analysis</dt><dd>ANSYS, MATLAB, Python (pandas, scikit-learn, statsmodels), SQL, Excel</dd>
   <dt>Methods</dt><dd>Design of experiments, ANOVA, SPC, tolerance stack-up, Bayesian optimisation, cross-validation</dd>
   <dt>Languages</dt><dd>English, Hindi</dd>
@@ -187,7 +197,7 @@ def home():
 def projects():
     body = f'''<div class="wrap"><div class="crumb">Projects</div>
 <div class="phead"><h1>Projects</h1><p class="lead">CAD work with downloadable models, engineering and data projects with code, and hands-on design work from NTU.</p></div></div>
-<section><div class="wrap"><h2>CAD</h2><p class="sub-h">Modelled in Fusion 360; every model is also a STEP file that opens in SolidWorks, Creo or any CAD tool.</p>
+<section><div class="wrap"><h2>CAD</h2><p class="sub-h">Each has a 3D model, a dimensioned drawing with GD&amp;T, and STEP files that open in SolidWorks, Fusion 360 or Creo.</p>
 <div class="grid g3">{''.join(cad_card(*c) for c in CAD)}</div></div></section>
 <section><div class="wrap"><h2>Engineering &amp; data</h2><p class="sub-h">Real data, honest results.</p>
 <div class="grid g3">{''.join(eng_card(*e) for e in ENG)}</div></div></section>
@@ -211,6 +221,7 @@ def cad_page(slug, title, lead, glb, imgs, spec_rows, design_html, gdt_rows, fil
 <div class="viewer"><model-viewer src="../files/{glb}/{glb}.glb" camera-controls auto-rotate rotation-per-second="14deg" shadow-intensity="0.7" exposure="1.05" camera-orbit="{orbit}" alt="{title} 3D model"></model-viewer></div>
 <p class="hint">Drag to rotate, scroll to zoom.</p>
 {status_note}
+<div class="figrow two"><a href="../files/{glb}/{DWG[glb]}.pdf" target="_blank" rel="noopener"><img src="../assets/cad/{glb}-drawing.png" alt="{title} drawing"><span>Drawing (PDF)</span></a><img src="../assets/cad/{glb}-render.png" alt="{title} render"></div>
 <div class="cols">
  <div>{design_html}
   <h3 style="margin-top:22px">Drawing and GD&amp;T</h3>
@@ -226,7 +237,8 @@ def cad_page(slug, title, lead, glb, imgs, spec_rows, design_html, gdt_rows, fil
     page(f"projects/{slug}.html", f"{title} · Vihaan Khurana", body, "projects", desc=lead, extra_head=MV)
 
 
-WIP = '<div class="note"><b>In progress:</b> drawing PDF, render and animation are being finished in Fusion 360. The 3D model and STEP files are ready.</div>'
+WIP = ''
+DWG = {"cycloidal-gearbox": "cycloidal_gearbox_drawing", "bracket": "bearing_bracket_drawing", "snap-cover": "battery_cover_drawing"}
 
 
 def gearbox_page():
@@ -249,7 +261,8 @@ def gearbox_page():
            ("6&times; output holes &Oslash;9", "Position &Oslash;0.03 to A", "Uneven holes would load one pin"),
            ("12&times; pin holes in ring", "Position &Oslash;0.02 to the housing bore", "Pin circle sets backlash"),
            ("Disc faces", "Parallelism 0.02", "Stops the two discs rubbing")]
-    files = [("cycloidal-gearbox/cycloidal_gearbox_assembly.step", "Full assembly (STEP)", "6 MB"),
+    files = [("cycloidal-gearbox/cycloidal_gearbox_drawing.pdf", "Assembly drawing (PDF)", "400 KB"),
+             ("cycloidal-gearbox/cycloidal_gearbox_assembly.step", "Full assembly (STEP)", "6 MB"),
              ("cycloidal-gearbox/disc_1.step", "Cycloid disc (STEP)", "3 MB"),
              ("cycloidal-gearbox/housing.step", "Housing (STEP)", "30 KB"),
              ("cycloidal-gearbox/output_plate.step", "Output plate (STEP)", "40 KB"),
@@ -277,8 +290,8 @@ def bracket_page():
            ("Upright back face", "Datum B; perpendicularity 0.03 to A", "Keeps the shaft parallel to the base"),
            ("&Oslash;22 bore", "&Oslash;22 H7, position &Oslash;0.02 to A|B|C, Ra 1.6", "Bearing fit and shaft location"),
            ("4&times; &Oslash;6.6 thru", "Position &Oslash;0.2 to A|B|C", "Bolts always fit"),
-           ("4&times; M4-6H", "Position &Oslash;0.1 to the bore", "Bearing cover lines up")]
-    files = [("bracket/bearing_bracket.step", "Bracket (STEP)", "100 KB"), ("bracket/bearing_bracket.stl", "Bracket (STL)", "160 KB")]
+           ("4&times; M4-6H", "Position &Oslash;0.1 to A|B|C", "Bearing cover lines up")]
+    files = [("bracket/bearing_bracket_drawing.pdf", "Drawing (PDF)", "80 KB"), ("bracket/bearing_bracket.step", "Bracket (STEP)", "100 KB"), ("bracket/bearing_bracket.stl", "Bracket (STL)", "160 KB")]
     cad_page("bracket", "Machined bearing bracket",
              "A CNC-milled 6061 aluminium bracket for a 608 bearing, drawn to production standard with GD&amp;T.",
              "bracket", [], spec, design, gdt, files, WIP)
@@ -304,7 +317,8 @@ def cover_page():
            ("Hook catch face", "8.4 &plusmn;0.10 from A", "Sets the latch play (stack-up)"),
            ("Skirt outline", "Profile 0.20 to A|B", "Drop-in fit in the opening"),
            ("Snap beam", "1.4 &plusmn;0.05 thick", "Thickness drives strain and force")]
-    files = [("snap-cover/cover_assembly.step", "Cover + deck assembly (STEP)", "300 KB"),
+    files = [("snap-cover/battery_cover_drawing.pdf", "Drawing (PDF)", "75 KB"),
+             ("snap-cover/cover_assembly.step", "Cover + deck assembly (STEP)", "300 KB"),
              ("snap-cover/battery_cover.step", "Battery cover (STEP)", "270 KB"),
              ("snap-cover/mating_frame.step", "Mating deck (STEP)", "30 KB")]
     cad_page("snap-fit-cover", "Snap-fit moulded battery cover",
@@ -385,8 +399,8 @@ def design_build():
         poster = v.replace("vid_", "poster_").replace(".mp4", ".jpg")
         vfigs.append(f'<figure><video controls preload="none" playsinline poster="../assets/old/{poster}" src="../assets/old/{v}"></video><figcaption>{VID_CAPTIONS.get(v[4:-4], "Prototype video")}</figcaption></figure>')
     body = f'''<div class="wrap">
-<div class="crumb"><a href="../projects.html">Projects</a> / Design &amp; build</div>
-<div class="phead"><span class="tag grey">Hands-on</span><h1>Sketches, models and prototypes</h1>
+<div class="crumb">Prototypes &amp; Photos</div>
+<div class="phead"><span class="tag grey">Hands-on</span><h1>Prototypes &amp; Photos</h1>
 <p class="lead">Physical design work from NTU: foam and clay ergonomic models, electronics prototypes, robotics hardware and sculpture.</p></div>
 <h2 id="icaps" style="margin-top:26px">i-CAPS posture-sensing chair &middot; Bronze Prize</h2>
 <p>11th International Students Joint Capstone Design Project (i-CAPS) Competition, Korea, August 2024. A team of three NTU students and two from Jeju National University built a chair that senses how you sit: four flat pressure sensors on the seat and four on the backrest feed small controller boards, with a 3D-printed enclosure for the power switch and display on the front leg. My part was the ergonomic design and the electronics.</p>
@@ -395,12 +409,12 @@ def design_build():
 <p><b>NTU Mecatron, autonomous underwater vehicle (2023).</b> I drew the vehicle's wiring schematic in EasyEDA: an Arduino Mega 2560 driving eight thruster ESCs, an I2C depth sensor through a 3.3/5 V logic-level converter, an NVIDIA Jetson TX2 for vision, and separate 3S and 4S LiPo supplies for electronics and thrusters. I also owned the external cabling and component housings, and pool-tested the hardware. <a href="../assets/mecatron/mecatron_wiring_schematic_2023.pdf" target="_blank" rel="noopener">View the schematic (PDF)</a></p>
 <div class="figrow"><video controls preload="none" playsinline poster="../assets/mecatron/auv_build_poster.png" src="../assets/mecatron/auv_build.mp4" style="width:100%;border:1px solid var(--line);border-radius:10px;background:#f4f5f7"></video><img src="../assets/old/img_02.jpg" alt="Underwater vehicle hardware"></div>
 <p><b>MAJU Robotics (2023):</b> a perovskite solar-cell phone case prototype, and image detection on TurtleBot and hexapod robots.</p>
-<h2 style="margin-top:22px">Videos</h2>
+<h2 id="videos" style="margin-top:22px">Videos</h2>
 <div class="gallery" style="margin-top:12px">{''.join(vfigs)}</div>
-<h2 style="margin-top:26px">Photos</h2>
+<h2 id="photos" style="margin-top:26px">Photos</h2>
 <div class="gallery" style="margin-top:12px">{''.join(figs)}</div>
 </div>'''
-    page("projects/design-and-build.html", "Design & build · Vihaan Khurana", body, "projects")
+    page("projects/design-and-build.html", "Prototypes & Photos · Vihaan Khurana", body, "protos")
 
 
 if __name__ == "__main__":
