@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machined bearing bracket · Vihaan Khurana</title>
+<meta name="description" content="A CNC-milled 6061 aluminium bracket for a 608 bearing, drawn to production standard with GD&amp;amp;T.">
+<link rel="stylesheet" href="../assets/site.css"><script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head><body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Vihaan <span>Khurana</span></a>
+<button class="menu-toggle" onclick="this.nextElementSibling.classList.toggle('open')">Menu</button>
+<ul>
+<li><a class="item" href="../index.html">Home</a></li>
+<li><a class="item active" href="../projects.html">Projects &#9662;</a>
+  <div class="sub">
+   <div class="grp">CAD</div><a href="../projects/cycloidal-gearbox.html">Cycloidal gearbox, 11:1</a><a href="../projects/bracket.html">Machined bearing bracket</a><a href="../projects/snap-fit-cover.html">Snap-fit moulded battery cover</a>
+   <div class="grp">Engineering &amp; data</div>
+   <a href="../projects/fyp-condition-monitoring.html">Robot condition monitoring (FYP)</a>
+   <a href="https://github.com/vihaankhurana2002-beep/machining-tool-wear-doe">Milling tool wear DOE</a>
+   <a href="https://github.com/vihaankhurana2002-beep/manufacturing-quality-secom">Manufacturing quality (SECOM)</a>
+   <div class="grp">Design &amp; build</div>
+   <a href="../projects/design-and-build.html">Sketches, models and prototypes</a>
+  </div></li>
+<li><a class="item" href="../index.html#experience">Experience</a></li>
+<li><a class="btn small primary" href="../resume/Vihaan%20Khurana%20-%20Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+</ul></div></header>
+<main><div class="wrap">
+<div class="crumb"><a href="../projects.html">Projects</a> / CAD</div>
+<div class="phead"><span class="tag">CAD</span><h1>Machined bearing bracket</h1><p class="lead">A CNC-milled 6061 aluminium bracket for a 608 bearing, drawn to production standard with GD&amp;T.</p></div>
+<div class="viewer"><model-viewer src="../files/bracket/bracket.glb" camera-controls auto-rotate rotation-per-second="14deg" shadow-intensity="0.7" exposure="1.05" camera-orbit="-35deg 65deg auto" alt="Machined bearing bracket 3D model"></model-viewer></div>
+<p class="hint">Drag to rotate, scroll to zoom.</p>
+<div class="note"><b>In progress:</b> drawing PDF, render and animation are being finished in Fusion 360. The 3D model and STEP files are ready.</div>
+<div class="cols">
+ <div><h3>What it is</h3>
+<p>An L-shaped aluminium bracket that holds a 608 bearing for a shaft, bolted to a plate with four M6 screws. Simple on purpose: the point is a drawing a machinist could quote and make without asking a question.</p>
+<h3>Design decisions</h3>
+<ul>
+<li><b>Datums follow how it is held and used.</b> A = the bolted base face, B = the back of the upright, C = one side face. The bore is located from the faces that locate the part in the machine.</li>
+<li><b>Bore at H7 for the bearing.</b> The 608 bearing (22 mm OD) needs a controlled fit, so the bore gets H7 and Ra 1.6; everything else is ISO 2768-m general tolerance.</li>
+<li><b>Gussets for stiffness.</b> Two 6 mm triangular gussets stop the upright bending when the shaft is loaded.</li>
+<li><b>Clearance holes, not tight holes.</b> M6 bolts go through 6.6 mm holes with a position tolerance of &Oslash;0.2, which still assembles in the worst case.</li>
+<li><b>Machinable in two set-ups</b> on a 3-axis mill, with no undercuts.</li>
+</ul>
+  <h3 style="margin-top:22px">Drawing and GD&amp;T</h3>
+  <table class="spec"><tr><th>Feature</th><th>Callout</th><th>Why</th></tr><tr><td>Base face</td><td>Datum A; flatness 0.02</td><td>Sits flat on the mounting plate</td></tr><tr><td>Upright back face</td><td>Datum B; perpendicularity 0.03 to A</td><td>Keeps the shaft parallel to the base</td></tr><tr><td>&Oslash;22 bore</td><td>&Oslash;22 H7, position &Oslash;0.02 to A|B|C, Ra 1.6</td><td>Bearing fit and shaft location</td></tr><tr><td>4&times; &Oslash;6.6 thru</td><td>Position &Oslash;0.2 to A|B|C</td><td>Bolts always fit</td></tr><tr><td>4&times; M4-6H</td><td>Position &Oslash;0.1 to the bore</td><td>Bearing cover lines up</td></tr></table>
+ </div>
+ <div>
+  <div class="box"><h3>Specification</h3><table class="spec"><tr><th>Material</th><td>6061-T6 aluminium, clear anodised</td></tr><tr><th>Size</th><td>80 &times; 50 &times; 62 mm, 8 mm walls</td></tr><tr><th>Bearing</th><td>608 (8 &times; 22 &times; 7) in &Oslash;22 H7 bore</td></tr><tr><th>Mounting</th><td>4 &times; M6 on a 64 &times; 24 pattern</td></tr><tr><th>Cover holes</th><td>4 &times; M4 on a 32 mm square</td></tr><tr><th>General tolerance</th><td>ISO 2768-m</td></tr><tr><th>Process</th><td>3-axis CNC milling</td></tr></table></div>
+  <div class="box files" style="margin-top:16px"><h3>Files</h3><a href="../files/bracket/bearing_bracket.step" download>Bracket (STEP) <span>100 KB</span></a><a href="../files/bracket/bearing_bracket.stl" download>Bracket (STL) <span>160 KB</span></a></div>
+ </div>
+</div>
+<div class="figrow"></div>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 Vihaan Khurana &middot; Mechanical engineer, NTU Singapore</span>
+<span><a href="mailto:vihaankhurana2002@gmail.com">Email</a> &middot; <a href="https://www.linkedin.com/in/vihaan-khurana-ki2">LinkedIn</a> &middot; <a href="https://github.com/vihaankhurana2002-beep">GitHub</a></span></div></footer>
+</body></html>

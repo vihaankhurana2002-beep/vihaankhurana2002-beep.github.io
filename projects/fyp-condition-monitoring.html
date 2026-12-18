@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot condition monitoring · Vihaan Khurana</title>
+<meta name="description" content="Vihaan Khurana: mechanical engineer (NTU, 2025). Design, manufacturing and data projects.">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Vihaan <span>Khurana</span></a>
+<button class="menu-toggle" onclick="this.nextElementSibling.classList.toggle('open')">Menu</button>
+<ul>
+<li><a class="item" href="../index.html">Home</a></li>
+<li><a class="item active" href="../projects.html">Projects &#9662;</a>
+  <div class="sub">
+   <div class="grp">CAD</div><a href="../projects/cycloidal-gearbox.html">Cycloidal gearbox, 11:1</a><a href="../projects/bracket.html">Machined bearing bracket</a><a href="../projects/snap-fit-cover.html">Snap-fit moulded battery cover</a>
+   <div class="grp">Engineering &amp; data</div>
+   <a href="../projects/fyp-condition-monitoring.html">Robot condition monitoring (FYP)</a>
+   <a href="https://github.com/vihaankhurana2002-beep/machining-tool-wear-doe">Milling tool wear DOE</a>
+   <a href="https://github.com/vihaankhurana2002-beep/manufacturing-quality-secom">Manufacturing quality (SECOM)</a>
+   <div class="grp">Design &amp; build</div>
+   <a href="../projects/design-and-build.html">Sketches, models and prototypes</a>
+  </div></li>
+<li><a class="item" href="../index.html#experience">Experience</a></li>
+<li><a class="btn small primary" href="../resume/Vihaan%20Khurana%20-%20Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+</ul></div></header>
+<main><div class="wrap">
+<div class="crumb"><a href="../projects.html">Projects</a> / Engineering &amp; data</div>
+<div class="phead"><span class="tag blue">MATLAB</span><h1>Condition monitoring for autonomous mobile robots</h1>
+<p class="lead">Final-year project, Schaeffler-NTU Joint Lab (AY2024/25). An LSTM model that predicts a robot's motor torque from its drivetrain signals, as a base for spotting faults.</p></div>
+<div class="cols" style="margin-top:20px"><div>
+<h3>What I did</h3>
+<ul>
+<li>Trained an LSTM in MATLAB on 18,960 telemetry samples from the lab's omnidirectional robot (force, wheel acceleration, brake torque, motor speed, current, voltage), with a chronological 60/20/20 split.</li>
+<li>Added a physics-derived torque input from earlier lab work: test R&sup2; rose from 0.941 to 0.983.</li>
+<li>Ran 7 experiments: baseline, without the physics input, noisy labels, drop-one-feature ablation, leave-one-speed-out, fault injection on voltage and speed, and a CNN-LSTM hybrid (R&sup2; 0.911, worse than the plain LSTM).</li>
+<li>Built a MATLAB GUI for live RS485 telemetry and plots on the lab platform.</li>
+</ul>
+<h3>What I learned</h3>
+<ul>
+<li>The model failed on an unseen high-speed regime, so it needs training data across the full speed range before it can be trusted.</li>
+<li>Residuals shifted when faults were injected, but the alarm thresholds need tuning before this works as a detector.</li>
+</ul></div>
+<div><div class="box"><h3>Numbers</h3><table class="spec">
+<tr><th>Test R&sup2;</th><td>0.983 (RMSE 0.028)</td></tr>
+<tr><th>Without physics input</th><td>0.941</td></tr>
+<tr><th>Samples</th><td>18,960</td></tr>
+<tr><th>Model</th><td>LSTM (96 units) &rarr; FC 64 &rarr; FC 1</td></tr>
+<tr><th>Tools</th><td>MATLAB Deep Learning Toolbox</td></tr></table>
+<a class="btn small" href="https://github.com/vihaankhurana2002-beep/amr-condition-monitoring-lstm" target="_blank" rel="noopener">Code and report on GitHub</a></div></div></div></div></main>
+<footer><div class="wrap"><span>&copy; 2026 Vihaan Khurana &middot; Mechanical engineer, NTU Singapore</span>
+<span><a href="mailto:vihaankhurana2002@gmail.com">Email</a> &middot; <a href="https://www.linkedin.com/in/vihaan-khurana-ki2">LinkedIn</a> &middot; <a href="https://github.com/vihaankhurana2002-beep">GitHub</a></span></div></footer>
+</body></html>

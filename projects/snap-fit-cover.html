@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snap-fit moulded battery cover · Vihaan Khurana</title>
+<meta name="description" content="An ABS battery door designed for injection moulding: draft, even walls, ribs, a cantilever snap-fit sized by strain, and a latch tolerance stack-up.">
+<link rel="stylesheet" href="../assets/site.css"><script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head><body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="../index.html">Vihaan <span>Khurana</span></a>
+<button class="menu-toggle" onclick="this.nextElementSibling.classList.toggle('open')">Menu</button>
+<ul>
+<li><a class="item" href="../index.html">Home</a></li>
+<li><a class="item active" href="../projects.html">Projects &#9662;</a>
+  <div class="sub">
+   <div class="grp">CAD</div><a href="../projects/cycloidal-gearbox.html">Cycloidal gearbox, 11:1</a><a href="../projects/bracket.html">Machined bearing bracket</a><a href="../projects/snap-fit-cover.html">Snap-fit moulded battery cover</a>
+   <div class="grp">Engineering &amp; data</div>
+   <a href="../projects/fyp-condition-monitoring.html">Robot condition monitoring (FYP)</a>
+   <a href="https://github.com/vihaankhurana2002-beep/machining-tool-wear-doe">Milling tool wear DOE</a>
+   <a href="https://github.com/vihaankhurana2002-beep/manufacturing-quality-secom">Manufacturing quality (SECOM)</a>
+   <div class="grp">Design &amp; build</div>
+   <a href="../projects/design-and-build.html">Sketches, models and prototypes</a>
+  </div></li>
+<li><a class="item" href="../index.html#experience">Experience</a></li>
+<li><a class="btn small primary" href="../resume/Vihaan%20Khurana%20-%20Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+</ul></div></header>
+<main><div class="wrap">
+<div class="crumb"><a href="../projects.html">Projects</a> / CAD</div>
+<div class="phead"><span class="tag">CAD</span><h1>Snap-fit moulded battery cover</h1><p class="lead">An ABS battery door designed for injection moulding: draft, even walls, ribs, a cantilever snap-fit sized by strain, and a latch tolerance stack-up.</p></div>
+<div class="viewer"><model-viewer src="../files/snap-cover/snap-cover.glb" camera-controls auto-rotate rotation-per-second="14deg" shadow-intensity="0.7" exposure="1.05" camera-orbit="-35deg 60deg auto" alt="Snap-fit moulded battery cover 3D model"></model-viewer></div>
+<p class="hint">Drag to rotate, scroll to zoom.</p>
+<div class="note"><b>In progress:</b> drawing PDF, render and animation are being finished in Fusion 360. The 3D model and STEP files are ready.</div>
+<div class="cols">
+ <div><h3>What it is</h3>
+<p>A battery-compartment door in ABS, the kind on a remote or a handheld meter. Two tabs hook in at one end and a cantilever snap-fit latches at the other. Small, but it has every moulding rule in it.</p>
+<h3>Design decisions</h3>
+<ul>
+<li><b>Even walls.</b> 1.8 mm plate and 1.5 mm skirt; ribs are 1.0 mm (about 55% of the wall) so they don't leave sink marks on the top face.</li>
+<li><b>1&deg; draft</b> on the skirt so the part releases from the mould; rounded corners for flow.</li>
+<li><b>Snap-fit sized by strain.</b> Cantilever beam 11 mm long, 1.4 mm thick, with a 1.0 mm hook. To pass the opening the beam bends y = 0.75 mm (1.0 hook minus 0.25 clearance). Strain &epsilon; = 1.5&middot;y&middot;t / L&sup2; = 1.5 &times; 0.75 &times; 1.4 / 11&sup2; = 1.3% (1.7% even if it bent the full 1.0 mm), under the roughly 2.5% design guides allow for ABS. A 9 mm beam would reach 2.6%, so the beam was lengthened.</li>
+<li><b>Latch stack-up.</b> The hook's catch face sits 8.4 mm below the cover; the deck is 8.2 mm thick. Nominal play 0.20 mm. With &plusmn;0.10 mm on each: worst case 0 to 0.40 mm (always latches, never rattles more than 0.4 mm); statistical (RSS) 0.06 to 0.34 mm.</li>
+<li><b>Side clearance.</b> The opening is the skirt size + 0.25 mm per side, so the cover drops in even at the tolerance limits.</li>
+</ul>
+  <h3 style="margin-top:22px">Drawing and GD&amp;T</h3>
+  <table class="spec"><tr><th>Feature</th><th>Callout</th><th>Why</th></tr><tr><td>Plate underside</td><td>Datum A; flatness 0.15</td><td>Seals evenly on the deck</td></tr><tr><td>Hinge tabs</td><td>Datum B</td><td>The cover pivots on them</td></tr><tr><td>Hook catch face</td><td>8.4 &plusmn;0.10 from A</td><td>Sets the latch play (stack-up)</td></tr><tr><td>Skirt outline</td><td>Profile 0.20 to A|B</td><td>Drop-in fit in the opening</td></tr><tr><td>Snap beam</td><td>1.4 &plusmn;0.05 thick</td><td>Thickness drives strain and force</td></tr></table>
+ </div>
+ <div>
+  <div class="box"><h3>Specification</h3><table class="spec"><tr><th>Material</th><td>ABS, injection moulded</td></tr><tr><th>Size</th><td>62 &times; 34 mm, plate 1.8 mm</td></tr><tr><th>Skirt</th><td>1.5 mm wall, 4 mm deep, 1&deg; draft</td></tr><tr><th>Ribs</th><td>1.0 mm (~55% of wall)</td></tr><tr><th>Snap-fit</th><td>Beam 11 &times; 1.4 &times; 8 mm, hook 1.0 mm, strain 1.3%</td></tr><tr><th>Latch play</th><td>0.20 nominal; 0–0.40 worst case</td></tr><tr><th>Mating part</th><td>8.2 mm deck, 0.25 mm clearance per side</td></tr></table></div>
+  <div class="box files" style="margin-top:16px"><h3>Files</h3><a href="../files/snap-cover/cover_assembly.step" download>Cover + deck assembly (STEP) <span>300 KB</span></a><a href="../files/snap-cover/battery_cover.step" download>Battery cover (STEP) <span>270 KB</span></a><a href="../files/snap-cover/mating_frame.step" download>Mating deck (STEP) <span>30 KB</span></a></div>
+ </div>
+</div>
+<div class="figrow"><img src="../assets/cad/snap-cover-underside.png" alt="Snap-fit moulded battery cover preview"></div>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 Vihaan Khurana &middot; Mechanical engineer, NTU Singapore</span>
+<span><a href="mailto:vihaankhurana2002@gmail.com">Email</a> &middot; <a href="https://www.linkedin.com/in/vihaan-khurana-ki2">LinkedIn</a> &middot; <a href="https://github.com/vihaankhurana2002-beep">GitHub</a></span></div></footer>
+</body></html>
