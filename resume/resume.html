@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vihaan Khurana - Resume</title>
+<style>
+  @page { size: A4; margin: 12.7mm 13mm 12.7mm 13mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.12; color: #111; margin: 0; }
+  h1 { font-size: 18pt; margin: 0 0 3px 0; letter-spacing: 0.4px; text-align: center; }
+  .contact { font-size: 9.5pt; margin: 0; text-align: center; }
+  .contact a { color: #111; text-decoration: none; }
+  .contact a.clink, a.plink { color: #1a56b0; text-decoration: underline; }
+  a.plink { font-weight: normal; }
+  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 0.6px; border-bottom: 1px solid #333;
+       margin: 8pt 0 3pt 0; padding-bottom: 1px; }
+  .summary { margin: 0; }
+  .hd { display: flex; justify-content: space-between; margin: 0; }
+  .hd .r { white-space: nowrap; padding-left: 10px; }
+  .org { font-weight: bold; }
+  .role { font-style: italic; }
+  .entry { margin: 0 0 4pt 0; break-inside: avoid; }
+  ul { margin: 2pt 0 0 0; padding-left: 0.25in; }
+  li { margin: 0 0 2pt 0; }
+  .skills p { margin: 0 0 2pt 0; }
+</style>
+</head>
+<body>
+<h1>Vihaan Khurana</h1>
+<p class="contact">Relocating to Singapore &middot; available immediately &middot; requires EP/S Pass<br><a href="mailto:vihaankhurana2002@gmail.com">vihaankhurana2002@gmail.com</a> | <a class="clink" href="https://vihaankhurana2002-beep.github.io">Portfolio</a> | <a class="clink" href="https://www.linkedin.com/in/vihaan-khurana-ki2">LinkedIn</a> | <a class="clink" href="https://github.com/vihaankhurana2002-beep">GitHub</a></p>
+
+<h2>Summary</h2>
+<p class="summary">NTU mechanical engineering graduate (Dec 2025) seeking mechanical design and manufacturing engineering roles; internships in manufacturing design (ASM) and data science (HP), plus projects in machining, quality and robot condition monitoring.</p>
+
+<h2>Education</h2>
+<div class="entry">
+  <p class="hd"><span class="org">Nanyang Technological University (NTU)</span><span class="r">Singapore</span></p>
+  <p class="hd"><span class="role">B.Eng. (Mechanical Engineering) with Honours, Second Major in Entrepreneurship</span><span class="r">Jan 2022 &ndash; Dec 2025</span></p>
+</div>
+
+<h2>Experience</h2>
+<div class="entry">
+  <p class="hd"><span class="org">ASM International</span><span class="r">Singapore</span></p>
+  <p class="hd"><span class="role">Manufacturing Design Intern</span><span class="r">Jan 2024 &ndash; Jun 2024</span></p>
+  <ul>
+    <li>Wrote assembly manuals from engineering drawings for technicians building semiconductor equipment.</li>
+    <li>Set up Excel lookup formulas so supervisors could check part quantities without manual counts.</li>
+  </ul>
+</div>
+<div class="entry">
+  <p class="hd"><span class="org">NTU Mecatron (autonomous underwater vehicle team)</span><span class="r">Singapore</span></p>
+  <p class="hd"><span class="role">Hardware Team Member</span><span class="r">Aug 2023 &ndash; Dec 2023</span></p>
+  <ul>
+    <li>Designed wiring and power diagrams, sourced and budgeted the sonar, and pool-tested the hardware.</li>
+  </ul>
+</div>
+<div class="entry">
+  <p class="hd"><span class="org">MAJU Robotics</span><span class="r">Singapore</span></p>
+  <p class="hd"><span class="role">Research Hardware Intern</span><span class="r">May 2023 &ndash; Jul 2023</span></p>
+  <ul>
+    <li>Prototyped a perovskite solar-cell phone case; worked on image detection with TurtleBot and hexapod robots.</li>
+  </ul>
+</div>
+<div class="entry">
+  <p class="hd"><span class="org">HP (Hewlett-Packard)</span></p>
+  <p class="hd"><span class="role">Data Science Intern (team of 4 selected from the cohort)</span><span class="r">Sep 2022 &ndash; Oct 2022</span></p>
+  <ul>
+    <li>Cleaned and explored telemetry and support-call data from 200 HP printers in Python (pandas) and selected features for the team&#39;s models, to find what usage patterns lead to service calls.</li>
+  </ul>
+</div>
+<h2>Projects</h2>
+<div class="entry">
+  <p class="hd"><span><span class="org">Milling tool wear: DOE and surrogate models</span> <a class="plink" href="https://github.com/vihaankhurana2002-beep/machining-tool-wear-doe">(GitHub)</a></span><span class="r">Dec 2026</span></p>
+  <ul>
+    <li>Ran ANOVA on public NASA milling tests (2&sup3; factorial): steel cut tool life to 23% of cast iron&#39;s; doubling depth halved it.</li>
+    <li>Fitted a Gaussian-process surrogate with Bayesian optimisation to propose the next trial; a separate wear model predicted unseen tests to 0.08 mm.</li>
+  </ul>
+</div>
+<div class="entry">
+  <p class="hd"><span><span class="org">Manufacturing quality: defect prediction and SPC</span> <a class="plink" href="https://github.com/vihaankhurana2002-beep/manufacturing-quality-secom">(GitHub)</a></span><span class="r">Dec 2026</span></p>
+  <ul>
+    <li>On public SECOM data, linked 590 sensors to pass/fail results for 1,567 semiconductor lots; 309 of 444 sensors drifted, and a shuffled split overstated ROC-AUC (0.72 vs 0.52 on later lots).</li>
+    <li>Built a Streamlit prototype with a lot review queue, SPC charts and a first-article tolerance check.</li>
+  </ul>
+</div>
+<div class="entry">
+  <p class="hd"><span><span class="org">Final-year project: robot condition monitoring, Schaeffler-NTU Joint Lab</span> <a class="plink" href="https://github.com/vihaankhurana2002-beep/amr-condition-monitoring-lstm">(GitHub)</a></span><span class="r">Dec 2024 &ndash; Dec 2025</span></p>
+  <ul>
+    <li>Trained an LSTM in MATLAB on 18,960 telemetry samples to predict motor torque (R&sup2; 0.983); a physics-derived input raised R&sup2; from 0.941.</li>
+    <li>Tested 7 set-ups; the model failed on unseen high speeds, so it needs data across the full speed range.</li>
+  </ul>
+</div>
+<div class="entry">
+  <p class="hd"><span class="org">Other projects</span></p>
+  <ul>
+    <li><b>i-CAPS international capstone:</b> Bronze Prize (Korea, 2024) for a posture-sensing chair; my part was ergonomics and electronics.</li>
+    <li><b>URECA research:</b> compared NSGA-II and SPEA2 multi-objective optimisation for logistics (Sep 2022 &ndash; Aug 2023).</li>
+  </ul>
+</div>
+
+<h2>Other Experience</h2>
+<div class="entry">
+  <p class="hd"><span class="org">Inno Schools (EdTech startup)</span><span class="r">India</span></p>
+  <p class="hd"><span class="role">Founder (part-time, alongside NTU)</span><span class="r">Jun 2024 &ndash; Aug 2026</span></p>
+  <ul>
+    <li>Won a state seed grant of about S$14,000; managed the budget and a team of 15 to 20 people.</li>
+  </ul>
+</div>
+
+<h2>Skills &amp; Interests</h2>
+<div class="skills">
+  <p><b>Technical:</b> Python (pandas, scikit-learn, statsmodels), MATLAB, SQL, Excel, SolidWorks, ANSYS</p>
+  <p><b>Methods:</b> Design of Experiments, ANOVA, Gaussian processes, Bayesian optimisation, SPC, <span style="white-space:nowrap">cross-validation</span></p>
+    <p><b>Languages:</b> English, Hindi &middot; <b>Interests:</b> badminton (university mixed doubles gold), trekking, guitar</p>
+</div>
+</body>
+</html>
