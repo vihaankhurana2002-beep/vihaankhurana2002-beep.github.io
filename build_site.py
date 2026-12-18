@@ -99,8 +99,7 @@ EXPERIENCE = [
      ["Wrote assembly manuals and 2D drawings that technicians follow to build the machines, with cleanroom visits.",
       "Set up Excel lookup formulas so supervisors could check part quantities without manual counts."]),
     ("NTU Mecatron (autonomous underwater vehicle team)", "Hardware Team Member", "Aug 2023 – Dec 2023", "Singapore · SAUVC competition",
-     ["Designed the vehicle's wiring schematics and power and communication diagrams.",
-      "Sourced and budgeted the sonar and other hardware; 3D-printed internal housings and mounts; pool-tested the hardware."]),
+     ["Drew the wiring schematic in EasyEDA (Arduino Mega, 8 thruster ESCs, I2C depth sensor, Jetson TX2, 3S/4S LiPo power) and owned the external cabling and component housings.", "Sourced and budgeted the sonar and other hardware; pool-tested the hardware."]),
     ("MAJU Robotics", "Research Hardware Intern", "May 2023 – Jul 2023", "Singapore",
      ["Designed and prototyped a phone case with perovskite solar cells to extend battery life.",
       "Worked on image detection with a TurtleBot and hexapod robots."]),
@@ -151,7 +150,7 @@ def home():
   <div class="role">B.Eng. Mechanical Engineering with Honours (Design specialisation) &middot; Second Major in Entrepreneurship</div>
   <ul>
    <li>Final-year project: condition monitoring for autonomous mobile robots, Schaeffler-NTU Joint Lab.</li>
-   <li>i-CAPS international design capstone with a South Korean partner university: ergonomic chair, 2nd of about 20–25 teams. My part: ergonomic design and electronics.</li>
+   <li>i-CAPS international design capstone with a South Korean partner university: posture-sensing chair, Bronze Prize (Aug 2024). My part: ergonomic design and electronics.</li>
    <li>URECA undergraduate research: compared NSGA-II and SPEA2 multi-objective optimisation for logistics.</li>
    <li>Relevant modules: Engineering Graphics, Machine Element Design, Fluid Mechanics, Thermodynamics.</li>
   </ul></div></div>
@@ -194,7 +193,7 @@ def projects():
 <div class="grid g3">{''.join(eng_card(*e) for e in ENG)}</div></div></section>
 <section><div class="wrap"><h2>Design &amp; build</h2>
 <div class="grid g3">{eng_card('projects/design-and-build.html','Sketches, models and prototypes','Foam ergonomic models, sculpture, electronics prototypes and robotics hardware from NTU.','Hands-on')}
-{eng_card('projects/design-and-build.html#icaps','i-CAPS ergonomic chair (2nd place)','International capstone with a South Korean partner university; my part was ergonomic design and electronics.','Team design')}
+{eng_card('projects/design-and-build.html#icaps','i-CAPS posture-sensing chair (Bronze Prize)','International capstone in Korea with a Jeju National University team; my part was ergonomic design and electronics.','Team design')}
 {eng_card('projects/design-and-build.html#robotics','Underwater and mobile robots','NTU Mecatron AUV hardware; image detection on TurtleBot and hexapod robots at MAJU Robotics.','Robotics')}</div></div></section>'''
     page("projects.html", "Projects · Vihaan Khurana", body, "projects", extra_head=MV)
 
@@ -389,10 +388,13 @@ def design_build():
 <div class="crumb"><a href="../projects.html">Projects</a> / Design &amp; build</div>
 <div class="phead"><span class="tag grey">Hands-on</span><h1>Sketches, models and prototypes</h1>
 <p class="lead">Physical design work from NTU: foam and clay ergonomic models, electronics prototypes, robotics hardware and sculpture.</p></div>
-<h2 id="icaps" style="margin-top:26px">i-CAPS ergonomic chair &middot; 2nd place</h2>
-<p>NTU team in an international capstone with a South Korean partner university (Jan–Aug 2024). We designed an ergonomic chair and placed 2nd of about 20–25 teams from Korea, Taiwan, Malaysia and Singapore. My part was the ergonomic design and the electronics.</p>
+<h2 id="icaps" style="margin-top:26px">i-CAPS posture-sensing chair &middot; Bronze Prize</h2>
+<p>11th International Students Joint Capstone Design Project (i-CAPS) Competition, Korea, August 2024. A team of three NTU students and two from Jeju National University built a chair that senses how you sit: four flat pressure sensors on the seat and four on the backrest feed small controller boards, with a 3D-printed enclosure for the power switch and display on the front leg. My part was the ergonomic design and the electronics.</p>
+<div class="figrow"><img src="../assets/icaps/chair_cutout.jpg" alt="Posture-sensing chair with pressure sensors on seat and backrest"><img src="../assets/icaps/chair_korea.jpg" alt="The chair at the i-CAPS competition in Korea"></div>
 <h2 id="robotics" style="margin-top:22px">Robotics</h2>
-<p><b>NTU Mecatron (2023):</b> wiring schematics and power and communication diagrams for an autonomous underwater vehicle; sourced the sonar; 3D-printed housings and mounts; pool testing. <b>MAJU Robotics (2023):</b> a perovskite solar-cell phone case prototype, and image detection on TurtleBot and hexapod robots.</p>
+<p><b>NTU Mecatron, autonomous underwater vehicle (2023).</b> I drew the vehicle's wiring schematic in EasyEDA: an Arduino Mega 2560 driving eight thruster ESCs, an I2C depth sensor through a 3.3/5 V logic-level converter, an NVIDIA Jetson TX2 for vision, and separate 3S and 4S LiPo supplies for electronics and thrusters. I also owned the external cabling and component housings, and pool-tested the hardware. <a href="../assets/mecatron/mecatron_wiring_schematic_2023.pdf" target="_blank" rel="noopener">View the schematic (PDF)</a></p>
+<div class="figrow"><video controls preload="none" playsinline poster="../assets/mecatron/auv_build_poster.png" src="../assets/mecatron/auv_build.mp4" style="width:100%;border:1px solid var(--line);border-radius:10px;background:#f4f5f7"></video><img src="../assets/old/img_02.jpg" alt="Underwater vehicle hardware"></div>
+<p><b>MAJU Robotics (2023):</b> a perovskite solar-cell phone case prototype, and image detection on TurtleBot and hexapod robots.</p>
 <h2 style="margin-top:22px">Videos</h2>
 <div class="gallery" style="margin-top:12px">{''.join(vfigs)}</div>
 <h2 style="margin-top:26px">Photos</h2>
