@@ -13,12 +13,22 @@
 <li><a class="item active" href="../projects.html">Projects &#9662;</a>
   <div class="sub">
    <div class="grp">CAD</div><a href="../projects/cycloidal-gearbox.html">Cycloidal gearbox, 11:1</a><a href="../projects/bracket.html">Machined bearing bracket</a><a href="../projects/snap-fit-cover.html">Snap-fit moulded battery cover</a>
-   <div class="grp">Engineering &amp; data</div>
+   <div class="grp">Engineering</div>
    <a href="../projects/fyp-condition-monitoring.html">Robot condition monitoring (FYP)</a>
-   <a href="https://github.com/vihaankhurana2002-beep/machining-tool-wear-doe">Milling tool wear DOE</a>
-   <a href="https://github.com/vihaankhurana2002-beep/manufacturing-quality-secom">Manufacturing quality (SECOM)</a>
-   <div class="grp">Design &amp; build</div>
-   <a href="../projects/design-and-build.html">Sketches, models and prototypes</a>
+  </div></li>
+<li><a class="item" href="../projects/design-and-build.html">Prototypes &amp; Photos &#9662;</a>
+  <div class="sub">
+   <a href="../projects/design-and-build.html#icaps">i-CAPS posture-sensing chair</a>
+   <a href="../projects/design-and-build.html#robotics">Underwater robot (Mecatron)</a>
+   <a href="../projects/design-and-build.html#videos">Prototype videos</a>
+   <a href="../projects/design-and-build.html#photos">Photos: models, sketches, workshop</a>
+  </div></li>
+<li><a class="item" href="https://github.com/vihaankhurana2002-beep" target="_blank" rel="noopener">GitHub &#9662;</a>
+  <div class="sub">
+   <a href="https://github.com/vihaankhurana2002-beep/manufacturing-quality-secom" target="_blank" rel="noopener">Manufacturing quality (SECOM)</a>
+   <a href="https://github.com/vihaankhurana2002-beep/machining-tool-wear-doe" target="_blank" rel="noopener">Milling tool wear DOE</a>
+   <a href="https://github.com/vihaankhurana2002-beep/amr-condition-monitoring-lstm" target="_blank" rel="noopener">Robot condition monitoring (FYP)</a>
+   <a href="https://github.com/vihaankhurana2002-beep" target="_blank" rel="noopener">All repositories &rarr;</a>
   </div></li>
 <li><a class="item" href="../index.html#experience">Experience</a></li>
 <li><a class="btn small primary" href="../resume/Vihaan%20Khurana%20-%20Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
@@ -28,7 +38,8 @@
 <div class="phead"><span class="tag">CAD</span><h1>Cycloidal gearbox, 11:1</h1><p class="lead">A compact two-disc cycloidal reducer for a robot joint, designed from the cycloid equation and checked for clashes.</p></div>
 <div class="viewer"><model-viewer src="../files/cycloidal-gearbox/cycloidal-gearbox.glb" camera-controls auto-rotate rotation-per-second="14deg" shadow-intensity="0.7" exposure="1.05" camera-orbit="-30deg 40deg auto" alt="Cycloidal gearbox, 11:1 3D model"></model-viewer></div>
 <p class="hint">Drag to rotate, scroll to zoom.</p>
-<div class="note"><b>In progress:</b> drawing PDF, render and animation are being finished in Fusion 360. The 3D model and STEP files are ready.</div>
+
+<div class="figrow two"><a href="../files/cycloidal-gearbox/cycloidal_gearbox_drawing.pdf" target="_blank" rel="noopener"><img src="../assets/cad/cycloidal-gearbox-drawing.png" alt="Cycloidal gearbox, 11:1 drawing"><span>Drawing (PDF)</span></a><img src="../assets/cad/cycloidal-gearbox-render.png" alt="Cycloidal gearbox, 11:1 render"></div>
 <div class="cols">
  <div><h3>What it is</h3>
 <p>A cycloidal drive turns a fast input into a slow, high-torque output in a short, stiff package, which is why robot arms use them in their joints. An eccentric cam on the input shaft makes a lobed disc wobble around a ring of 12 pins. Each turn of the input moves the disc back by one lobe, so the output turns 1/11 of a turn the other way: an 11:1 reduction in a gearbox only about 35 mm tall.</p>
@@ -45,7 +56,7 @@
  </div>
  <div>
   <div class="box"><h3>Specification</h3><table class="spec"><tr><th>Ratio</th><td>11 : 1 (output turns opposite to input)</td></tr><tr><th>Ring pins</th><td>12 &times; &Oslash;6 mm on &Oslash;80 mm</td></tr><tr><th>Eccentricity</th><td>1.5 mm</td></tr><tr><th>Discs</th><td>2 &times; 7 mm, 11 lobes, 180&deg; apart</td></tr><tr><th>Bearings</th><td>6804 (20 &times; 32 &times; 7) on each cam</td></tr><tr><th>Output</th><td>6 &times; &Oslash;6 pins through &Oslash;9 holes on &Oslash;52</td></tr><tr><th>Envelope</th><td>&Oslash;112 &times; ~35 mm</td></tr><tr><th>Material</th><td>Discs and pins: steel or PETG for a printed prototype</td></tr></table></div>
-  <div class="box files" style="margin-top:16px"><h3>Files</h3><a href="../files/cycloidal-gearbox/cycloidal_gearbox_assembly.step" download>Full assembly (STEP) <span>6 MB</span></a><a href="../files/cycloidal-gearbox/disc_1.step" download>Cycloid disc (STEP) <span>3 MB</span></a><a href="../files/cycloidal-gearbox/housing.step" download>Housing (STEP) <span>30 KB</span></a><a href="../files/cycloidal-gearbox/output_plate.step" download>Output plate (STEP) <span>40 KB</span></a><a href="../files/cycloidal-gearbox/input_shaft.step" download>Input shaft with cams (STEP) <span>25 KB</span></a></div>
+  <div class="box files" style="margin-top:16px"><h3>Files</h3><a href="../files/cycloidal-gearbox/cycloidal_gearbox_drawing.pdf" download>Assembly drawing (PDF) <span>400 KB</span></a><a href="../files/cycloidal-gearbox/cycloidal_gearbox_assembly.step" download>Full assembly (STEP) <span>6 MB</span></a><a href="../files/cycloidal-gearbox/disc_1.step" download>Cycloid disc (STEP) <span>3 MB</span></a><a href="../files/cycloidal-gearbox/housing.step" download>Housing (STEP) <span>30 KB</span></a><a href="../files/cycloidal-gearbox/output_plate.step" download>Output plate (STEP) <span>40 KB</span></a><a href="../files/cycloidal-gearbox/input_shaft.step" download>Input shaft with cams (STEP) <span>25 KB</span></a></div>
  </div>
 </div>
 <div class="figrow"><img src="../assets/cad/cycloidal-gearbox-disc.png" alt="Cycloidal gearbox, 11:1 preview"></div>
