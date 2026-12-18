@@ -100,6 +100,7 @@ table.spec th{background:var(--soft);font-weight:600}
 .gallery figcaption{padding:8px 12px;font-size:14px;color:#3a414c}
 .figrow{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:10px 0}
 .figrow img{border:1px solid var(--line);border-radius:var(--radius);background:var(--soft)}
+.figrow.two{margin:18px 0 8px}.figrow a{display:block;color:inherit;text-decoration:none}.figrow a span{display:block;font-size:.85rem;margin-top:4px;color:var(--muted,#666)}.figrow img{width:100%;background:#fff}
 
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14.5px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
