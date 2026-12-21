@@ -120,3 +120,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   .nav .sub{display:block;position:static;box-shadow:none;border:none;padding:0 0 0 10px}
   .viewer{height:340px}
 }
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.filters button{font:inherit;font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#3a414c;cursor:pointer}
+.filters button:hover{border-color:var(--accent-ink)}
+.filters button.on{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff}
