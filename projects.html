@@ -12,16 +12,18 @@
 <li><a class="item" href="index.html">Home</a></li>
 <li><a class="item active" href="projects.html">Projects &#9662;</a>
   <div class="sub">
-   <div class="grp">CAD</div><a href="projects/cycloidal-gearbox.html">Cycloidal gearbox, 11:1</a><a href="projects/bracket.html">Machined bearing bracket</a><a href="projects/snap-fit-cover.html">Snap-fit moulded battery cover</a>
-   <div class="grp">Engineering</div>
-   <a href="projects/fyp-condition-monitoring.html">Robot condition monitoring (FYP)</a>
+   <a href="projects.html#all">All projects</a>
+   <a href="projects.html#cad">CAD</a>
+   <a href="projects.html#data">Data &amp; code</a>
+   <a href="projects.html#build">Design &amp; build</a>
+   <a href="projects.html#robotics">Robotics</a>
+   <a href="projects.html#machining">Machining</a>
   </div></li>
 <li><a class="item" href="projects/design-and-build.html">Prototypes &amp; Photos &#9662;</a>
   <div class="sub">
    <a href="projects/design-and-build.html#icaps">i-CAPS posture-sensing chair</a>
    <a href="projects/design-and-build.html#robotics">Underwater robot (Mecatron)</a>
-   <a href="projects/design-and-build.html#videos">Prototype videos</a>
-   <a href="projects/design-and-build.html#photos">Photos: models, sketches, workshop</a>
+   <a href="projects/design-and-build.html#videos">Videos and photos (with filter)</a>
   </div></li>
 <li><a class="item" href="https://github.com/vihaankhurana2002-beep" target="_blank" rel="noopener">GitHub &#9662;</a>
   <div class="sub">
@@ -34,36 +36,70 @@
 <li><a class="btn small primary" href="resume/Vihaan%20Khurana%20-%20Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
 </ul></div></header>
 <main><div class="wrap"><div class="crumb">Projects</div>
-<div class="phead"><h1>Projects</h1><p class="lead">CAD work with downloadable models, engineering and data projects with code, and hands-on design work from NTU.</p></div></div>
-<section><div class="wrap"><h2>CAD</h2><p class="sub-h">Each has a 3D model, a dimensioned drawing with GD&amp;T, and STEP files that open in SolidWorks, Fusion 360 or Creo.</p>
-<div class="grid g3"><a class="card" href="projects/cycloidal-gearbox.html" style="color:inherit;text-decoration:none">
+<div class="phead"><h1>Projects</h1><p class="lead">CAD models you can rotate and download, data projects with code, and hands-on builds from NTU. Pick a filter.</p></div>
+<div class="filters" data-grid="pgrid"><button type="button" data-f="all">All</button><button type="button" data-f="cad">CAD</button><button type="button" data-f="data">Data &amp; code</button><button type="button" data-f="build">Design &amp; build</button><button type="button" data-f="robotics">Robotics</button><button type="button" data-f="machining">Machining</button></div>
+<div class="grid g3" id="pgrid" style="margin-top:18px"><a class="card" data-cats="cad" href="projects/cycloidal-gearbox.html" style="color:inherit;text-decoration:none">
 <div class="media"><model-viewer src="files/cycloidal-gearbox/cycloidal-gearbox.glb" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom disable-pan disable-tap shadow-intensity="0.6" exposure="1.05" camera-orbit="-30deg 40deg auto"></model-viewer></div>
-<div class="body"><div><span class="tag">CAD</span><span class="tag grey">Medium</span></div>
-<h3 style="margin-top:8px">Cycloidal gearbox, 11:1</h3><p>A compact two-disc cycloidal reducer for a robot joint: cycloid profile from its equation, bearing fits, interference-checked assembly.</p><span class="more">View project &rarr;</span></div></a><a class="card" href="projects/bracket.html" style="color:inherit;text-decoration:none">
+<div class="body"><div><span class="tag ">CAD</span></div>
+<h3 style="margin-top:8px">Cycloidal gearbox, 11:1</h3><p>A compact two-disc cycloidal reducer for a robot joint: cycloid profile from its equation, bearing fits, interference-checked assembly.</p><span class="more">View project &rarr;</span></div></a><a class="card" data-cats="cad" href="projects/bracket.html" style="color:inherit;text-decoration:none">
 <div class="media"><model-viewer src="files/bracket/bracket.glb" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom disable-pan disable-tap shadow-intensity="0.6" exposure="1.05" camera-orbit="-35deg 65deg auto"></model-viewer></div>
-<div class="body"><div><span class="tag">CAD</span><span class="tag grey">Easy</span></div>
-<h3 style="margin-top:8px">Machined bearing bracket</h3><p>A CNC-milled 6061 aluminium bracket for a 608 bearing, drawn to production standard with GD&T.</p><span class="more">View project &rarr;</span></div></a><a class="card" href="projects/snap-fit-cover.html" style="color:inherit;text-decoration:none">
+<div class="body"><div><span class="tag ">CAD</span></div>
+<h3 style="margin-top:8px">Machined bearing bracket</h3><p>A CNC-milled 6061 aluminium bracket for a 608 bearing, drawn to production standard with GD&T.</p><span class="more">View project &rarr;</span></div></a><a class="card" data-cats="cad" href="projects/snap-fit-cover.html" style="color:inherit;text-decoration:none">
 <div class="media"><model-viewer src="files/snap-cover/snap-cover.glb" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom disable-pan disable-tap shadow-intensity="0.6" exposure="1.05" camera-orbit="-35deg 60deg auto"></model-viewer></div>
-<div class="body"><div><span class="tag">CAD</span><span class="tag grey">Easy</span></div>
-<h3 style="margin-top:8px">Snap-fit moulded battery cover</h3><p>An ABS battery door designed for injection moulding: draft, even walls, ribs, a cantilever snap-fit and a tolerance stack-up.</p><span class="more">View project &rarr;</span></div></a></div></div></section>
-<section><div class="wrap"><h2>Engineering &amp; data</h2><p class="sub-h">Real data, honest results.</p>
-<div class="grid g3"><a class="card" href="projects/fyp-condition-monitoring.html" style="color:inherit;text-decoration:none">
+<div class="body"><div><span class="tag ">CAD</span></div>
+<h3 style="margin-top:8px">Snap-fit moulded battery cover</h3><p>An ABS battery door designed for injection moulding: draft, even walls, ribs, a cantilever snap-fit and a tolerance stack-up.</p><span class="more">View project &rarr;</span></div></a><a class="card" data-cats="build machining" href="projects/design-and-build.html#videos" style="color:inherit;text-decoration:none">
+<div class="media"><img loading="lazy" src="assets/old/poster_a3f63adad848410ba02e0642380f789a.jpg" alt="Machined brass gyroscope"></div>
+<div class="body"><div><span class="tag grey">Machining</span></div>
+<h3 style="margin-top:8px">Machined brass gyroscope</h3><p>Made in NTU's workshop (MA2071 lab): lathe turning, milling, drilling and CNC machining, then deburred and assembled.</p><span class="more">Watch and see more &rarr;</span></div></a><a class="card" data-cats="data robotics" href="projects/fyp-condition-monitoring.html" style="color:inherit;text-decoration:none">
+<div class="media"><img loading="lazy" src="https://raw.githubusercontent.com/vihaankhurana2002-beep/amr-condition-monitoring-lstm/e895e0c4c5d669ef84312b9d5a2c3fd1e835286a/figures/01-baseline-all-features.png" alt="LSTM torque prediction plot"></div>
 <div class="body"><div><span class="tag blue">MATLAB</span></div>
-<h3 style="margin-top:8px">Robot condition monitoring (final-year project)</h3><p>LSTM model of motor torque on an autonomous mobile robot, Schaeffler-NTU Joint Lab. R² 0.983; 7 experiments.</p><span class="more">View project &rarr;</span></div></a><a class="card" href="https://github.com/vihaankhurana2002-beep/machining-tool-wear-doe" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+<h3 style="margin-top:8px">Robot condition monitoring (final-year project)</h3><p>LSTM model of motor torque on an autonomous mobile robot, Schaeffler-NTU Joint Lab. R² 0.983; 7 experiments.</p><span class="more">View project &rarr;</span></div></a><a class="card" data-cats="data machining" href="https://github.com/vihaankhurana2002-beep/machining-tool-wear-doe" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+<div class="media"><img loading="lazy" src="https://raw.githubusercontent.com/vihaankhurana2002-beep/machining-tool-wear-doe/b17b07e09c5e722aafe1114e660a9a8c008f8b36/results/doe_effects.png" alt="Milling DOE effects plot"></div>
 <div class="body"><div><span class="tag blue">Python</span></div>
-<h3 style="margin-top:8px">Milling tool wear: DOE and Bayesian optimisation</h3><p>ANOVA on NASA milling tests (2³ factorial), a Gaussian-process surrogate and the next trial to run.</p><span class="more">Code on GitHub &rarr;</span></div></a><a class="card" href="https://github.com/vihaankhurana2002-beep/manufacturing-quality-secom" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+<h3 style="margin-top:8px">Milling tool wear: DOE and Bayesian optimisation</h3><p>ANOVA on NASA milling tests (2³ factorial), a Gaussian-process surrogate and the next trial to run.</p><span class="more">Code on GitHub &rarr;</span></div></a><a class="card" data-cats="data" href="https://github.com/vihaankhurana2002-beep/manufacturing-quality-secom" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+<div class="media"><img loading="lazy" src="https://raw.githubusercontent.com/vihaankhurana2002-beep/manufacturing-quality-secom/59d3e95f3669c2821ed80d342d84253bc70cdf72/results/spc_top_sensors.png" alt="SPC charts of top sensors"></div>
 <div class="body"><div><span class="tag blue">Python</span></div>
-<h3 style="margin-top:8px">Manufacturing quality: defect model and SPC</h3><p>590 sensors, 1,567 semiconductor lots: drift found in 309 sensors, SPC charts and a first-article checker.</p><span class="more">Code on GitHub &rarr;</span></div></a></div></div></section>
-<section><div class="wrap"><h2>Design &amp; build</h2>
-<div class="grid g3"><a class="card" href="projects/design-and-build.html" style="color:inherit;text-decoration:none">
-<div class="body"><div><span class="tag blue">Hands-on</span></div>
-<h3 style="margin-top:8px">Sketches, models and prototypes</h3><p>Foam ergonomic models, sculpture, electronics prototypes and robotics hardware from NTU.</p><span class="more">View project &rarr;</span></div></a>
-<a class="card" href="projects/design-and-build.html#icaps" style="color:inherit;text-decoration:none">
-<div class="body"><div><span class="tag blue">Team design</span></div>
-<h3 style="margin-top:8px">i-CAPS posture-sensing chair (Bronze Prize)</h3><p>International capstone in Korea with a Jeju National University team; my part was ergonomic design and electronics.</p><span class="more">View project &rarr;</span></div></a>
-<a class="card" href="projects/design-and-build.html#robotics" style="color:inherit;text-decoration:none">
-<div class="body"><div><span class="tag blue">Robotics</span></div>
-<h3 style="margin-top:8px">Underwater and mobile robots</h3><p>NTU Mecatron AUV hardware; image detection on TurtleBot and hexapod robots at MAJU Robotics.</p><span class="more">View project &rarr;</span></div></a></div></div></section></main>
+<h3 style="margin-top:8px">Manufacturing quality: defect model and SPC</h3><p>590 sensors, 1,567 semiconductor lots: drift found in 309 sensors, SPC charts and a first-article checker.</p><span class="more">Code on GitHub &rarr;</span></div></a><a class="card" data-cats="build" href="projects/design-and-build.html#icaps" style="color:inherit;text-decoration:none">
+<div class="media"><img loading="lazy" src="assets/icaps/chair_cutout.jpg" alt="Posture-sensing chair"></div>
+<div class="body"><div><span class="tag grey">Team design</span></div>
+<h3 style="margin-top:8px">i-CAPS posture-sensing chair (Bronze Prize)</h3><p>International capstone in Korea with a Jeju National University team; my part was ergonomic design and electronics.</p><span class="more">Watch and see more &rarr;</span></div></a><a class="card" data-cats="robotics" href="projects/design-and-build.html#robotics" style="color:inherit;text-decoration:none">
+<div class="media"><img loading="lazy" src="assets/mecatron/auv_build_poster.png" alt="Underwater vehicle build"></div>
+<div class="body"><div><span class="tag grey">Robotics</span></div>
+<h3 style="margin-top:8px">Underwater robot hardware (NTU Mecatron)</h3><p>Wiring schematic, cabling and housings for an autonomous underwater vehicle; pool-tested.</p><span class="more">Watch and see more &rarr;</span></div></a><a class="card" data-cats="robotics" href="projects/design-and-build.html#videos" style="color:inherit;text-decoration:none">
+<div class="media"><img loading="lazy" src="assets/old/poster_26cc4bcdcfec4e53ba0ecc819f663317.jpg" alt="Line-following robot car"></div>
+<div class="body"><div><span class="tag grey">Robotics</span></div>
+<h3 style="margin-top:8px">Line-following robot car</h3><p>A small mobile robot with its electronics, run on a test track.</p><span class="more">Watch and see more &rarr;</span></div></a><a class="card" data-cats="robotics" href="projects/design-and-build.html#robotics" style="color:inherit;text-decoration:none">
+<div class="media"><img loading="lazy" src="assets/old/img_03.jpg" alt="Image detection testing"></div>
+<div class="body"><div><span class="tag grey">Robotics</span></div>
+<h3 style="margin-top:8px">Image detection on mobile robots (MAJU Robotics)</h3><p>Image detection on TurtleBot and hexapod robots; perovskite solar-cell phone case prototype.</p><span class="more">Watch and see more &rarr;</span></div></a><a class="card" data-cats="build" href="projects/design-and-build.html#videos" style="color:inherit;text-decoration:none">
+<div class="media"><img loading="lazy" src="assets/old/poster_d8ba899fb68e49f8baa485d0aff10440.jpg" alt="Tabletop football game mechanism"></div>
+<div class="body"><div><span class="tag grey">Prototype</span></div>
+<h3 style="margin-top:8px">Tabletop football game mechanism</h3><p>A mechanical tabletop game built and tested in the workshop.</p><span class="more">Watch and see more &rarr;</span></div></a><a class="card" data-cats="build" href="projects/design-and-build.html#photos" style="color:inherit;text-decoration:none">
+<div class="media"><img loading="lazy" src="assets/old/img_07.jpg" alt="Foam controller model"></div>
+<div class="body"><div><span class="tag grey">Product design</span></div>
+<h3 style="margin-top:8px">Ergonomic foam models</h3><p>Game-controller and handheld form studies shaped in foam and checked against real products.</p><span class="more">Watch and see more &rarr;</span></div></a><a class="card" data-cats="build" href="projects/design-and-build.html#photos" style="color:inherit;text-decoration:none">
+<div class="media"><img loading="lazy" src="assets/old/img_05.jpg" alt="Finished sculpture"></div>
+<div class="body"><div><span class="tag grey">Art &amp; making</span></div>
+<h3 style="margin-top:8px">Sculpture: Time Flies at the Seaside</h3><p>A sculpture made from watch parts and coins.</p><span class="more">Watch and see more &rarr;</span></div></a></div></div>
+<script>
+(function(){
+ function apply(k){
+  var bars=document.querySelectorAll('.filters');
+  bars.forEach(function(bar){
+   var grid=document.getElementById(bar.dataset.grid);
+   var keys=[].map.call(bar.querySelectorAll('button'),function(b){return b.dataset.f;});
+   var f=keys.indexOf(k)>=0?k:'all';
+   bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+   grid.querySelectorAll('[data-cats]').forEach(function(el){
+    el.style.display=(f==='all'||el.dataset.cats.split(' ').indexOf(f)>=0)?'':'none';});
+  });
+ }
+ document.addEventListener('click',function(e){var b=e.target.closest('.filters button');if(!b)return;
+  history.replaceState(null,'','#'+b.dataset.f);apply(b.dataset.f);});
+ window.addEventListener('hashchange',function(){apply(location.hash.slice(1));});
+ apply(location.hash.slice(1)||'all');
+})();
+</script></main>
 <footer><div class="wrap"><span>&copy; 2026 Vihaan Khurana &middot; Mechanical engineer, NTU Singapore</span>
 <span><a href="mailto:vihaankhurana2002@gmail.com">Email</a> &middot; <a href="https://www.linkedin.com/in/vihaan-khurana-ki2">LinkedIn</a> &middot; <a href="https://github.com/vihaankhurana2002-beep">GitHub</a></span></div></footer>
 </body></html>

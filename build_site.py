@@ -12,11 +12,11 @@ RESUME = "resume/Vihaan%20Khurana%20-%20Resume.pdf"
 MV = '<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>'
 
 CAD = [
-    ("cycloidal-gearbox", "Cycloidal gearbox, 11:1", "Medium",
+    ("cycloidal-gearbox", "Cycloidal gearbox, 11:1",
      "A compact two-disc cycloidal reducer for a robot joint: cycloid profile from its equation, bearing fits, interference-checked assembly."),
-    ("bracket", "Machined bearing bracket", "Easy",
+    ("bracket", "Machined bearing bracket",
      "A CNC-milled 6061 aluminium bracket for a 608 bearing, drawn to production standard with GD&T."),
-    ("snap-fit-cover", "Snap-fit moulded battery cover", "Easy",
+    ("snap-fit-cover", "Snap-fit moulded battery cover",
      "An ABS battery door designed for injection moulding: draft, even walls, ribs, a cantilever snap-fit and a tolerance stack-up."),
 ]
 ENG = [
@@ -32,7 +32,7 @@ ENG = [
 def nav(depth, active):
     p = "../" * depth
     a = lambda k: ' active' if k == active else ''
-    cad_links = "".join(f'<a href="{p}projects/{s}.html">{t}</a>' for s, t, _, _ in CAD)
+    cad_links = "".join(f'<a href="{p}projects/{s}.html">{t}</a>' for s, t, _ in CAD)
     return f'''<header class="nav"><div class="wrap">
 <a class="brand" href="{p}index.html">Vihaan <span>Khurana</span></a>
 <button class="menu-toggle" onclick="this.nextElementSibling.classList.toggle('open')">Menu</button>
@@ -40,16 +40,18 @@ def nav(depth, active):
 <li><a class="item{a('home')}" href="{p}index.html">Home</a></li>
 <li><a class="item{a('projects')}" href="{p}projects.html">Projects &#9662;</a>
   <div class="sub">
-   <div class="grp">CAD</div>{cad_links}
-   <div class="grp">Engineering</div>
-   <a href="{p}projects/fyp-condition-monitoring.html">Robot condition monitoring (FYP)</a>
+   <a href="{p}projects.html#all">All projects</a>
+   <a href="{p}projects.html#cad">CAD</a>
+   <a href="{p}projects.html#data">Data &amp; code</a>
+   <a href="{p}projects.html#build">Design &amp; build</a>
+   <a href="{p}projects.html#robotics">Robotics</a>
+   <a href="{p}projects.html#machining">Machining</a>
   </div></li>
 <li><a class="item{a('protos')}" href="{p}projects/design-and-build.html">Prototypes &amp; Photos &#9662;</a>
   <div class="sub">
    <a href="{p}projects/design-and-build.html#icaps">i-CAPS posture-sensing chair</a>
    <a href="{p}projects/design-and-build.html#robotics">Underwater robot (Mecatron)</a>
-   <a href="{p}projects/design-and-build.html#videos">Prototype videos</a>
-   <a href="{p}projects/design-and-build.html#photos">Photos: models, sketches, workshop</a>
+   <a href="{p}projects/design-and-build.html#videos">Videos and photos (with filter)</a>
   </div></li>
 <li><a class="item" href="{GITHUB}" target="_blank" rel="noopener">GitHub &#9662;</a>
   <div class="sub">
@@ -86,12 +88,12 @@ def page(path, title, body, active="", desc="", extra_head=""):
 ORBIT = {"cycloidal-gearbox": "-30deg 40deg auto", "bracket": "-35deg 65deg auto", "snap-cover": "-35deg 60deg auto"}
 
 
-def cad_card(slug, title, level, blurb, p=""):
+def cad_card(slug, title, blurb, p=""):
     glb = {"cycloidal-gearbox": "cycloidal-gearbox", "bracket": "bracket", "snap-fit-cover": "snap-cover"}[slug]
     orbit = ORBIT[glb]
     return f'''<a class="card" href="{p}projects/{slug}.html" style="color:inherit;text-decoration:none">
 <div class="media"><model-viewer src="{p}files/{glb}/{glb}.glb" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom disable-pan disable-tap shadow-intensity="0.6" exposure="1.05" camera-orbit="{orbit}"></model-viewer></div>
-<div class="body"><div><span class="tag">CAD</span><span class="tag grey">{level}</span></div>
+<div class="body"><div><span class="tag">CAD</span></div>
 <h3 style="margin-top:8px">{title}</h3><p>{blurb}</p><span class="more">View project &rarr;</span></div></a>'''
 
 
@@ -143,14 +145,8 @@ def home():
 </div>
 
 <section><div class="wrap">
- <h2>CAD projects</h2><p class="sub-h">Drag to rotate on each project page. STEP files are free to download.</p>
- <div class="grid g3">{''.join(cad_card(*c) for c in CAD)}</div>
-</div></section>
-
-<section><div class="wrap">
- <h2>Engineering &amp; data projects</h2><p class="sub-h">Real data, honest results, code on GitHub.</p>
- <div class="grid g3">{''.join(eng_card(*e) for e in ENG)}</div>
- <p style="margin-top:16px"><a href="projects/design-and-build.html">Sketches, foam models and prototypes from NTU &rarr;</a></p>
+ <h2>Projects</h2><p class="sub-h">CAD models, data projects with code, and hands-on builds from NTU, all in one place with a filter.</p>
+ <p><a class="btn" href="projects.html">See all projects &rarr;</a></p>
 </div></section>
 
 <section id="education"><div class="wrap">
@@ -194,17 +190,92 @@ def home():
     page("index.html", "Vihaan Khurana · Mechanical Engineer", body, "home", extra_head=MV)
 
 
+FILTERS = [("all", "All"), ("cad", "CAD"), ("data", "Data &amp; code"), ("build", "Design &amp; build"), ("robotics", "Robotics"), ("machining", "Machining")]
+FILTER_JS = """<script>
+(function(){
+ function apply(k){
+  var bars=document.querySelectorAll('.filters');
+  bars.forEach(function(bar){
+   var grid=document.getElementById(bar.dataset.grid);
+   var keys=[].map.call(bar.querySelectorAll('button'),function(b){return b.dataset.f;});
+   var f=keys.indexOf(k)>=0?k:'all';
+   bar.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===f);});
+   grid.querySelectorAll('[data-cats]').forEach(function(el){
+    el.style.display=(f==='all'||el.dataset.cats.split(' ').indexOf(f)>=0)?'':'none';});
+  });
+ }
+ document.addEventListener('click',function(e){var b=e.target.closest('.filters button');if(!b)return;
+  history.replaceState(null,'','#'+b.dataset.f);apply(b.dataset.f);});
+ window.addEventListener('hashchange',function(){apply(location.hash.slice(1));});
+ apply(location.hash.slice(1)||'all');
+})();
+</script>"""
+
+
+def filter_bar(grid_id, items):
+    return f'<div class="filters" data-grid="{grid_id}">' + "".join(f'<button type="button" data-f="{k}">{n}</button>' for k, n in items) + "</div>"
+
+
+def pcard(cats, href, title, blurb, tag, media, tagcls=""):
+    ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+    more = "Code on GitHub" if "github.com" in href else ("Watch and see more" if "design-and-build" in href else "View project")
+    return f"""<a class="card" data-cats="{cats}" href="{href}"{ext} style="color:inherit;text-decoration:none">
+<div class="media">{media}</div>
+<div class="body"><div><span class="tag {tagcls}">{tag}</span></div>
+<h3 style="margin-top:8px">{title}</h3><p>{blurb}</p><span class="more">{more} &rarr;</span></div></a>"""
+
+
+def img(src, alt):
+    return f'<img loading="lazy" src="{src}" alt="{html.escape(alt)}">'
+
+
+def mv(glb):
+    return f'<model-viewer src="files/{glb}/{glb}.glb" auto-rotate rotation-per-second="18deg" interaction-prompt="none" disable-zoom disable-pan disable-tap shadow-intensity="0.6" exposure="1.05" camera-orbit="{ORBIT[glb]}"></model-viewer>'
+
+
+DB = "projects/design-and-build.html"
+PROJECTS = [
+    ("cad", "projects/cycloidal-gearbox.html", "Cycloidal gearbox, 11:1", CAD[0][2], "CAD", mv("cycloidal-gearbox"), ""),
+    ("cad", "projects/bracket.html", "Machined bearing bracket", CAD[1][2], "CAD", mv("bracket"), ""),
+    ("cad", "projects/snap-fit-cover.html", "Snap-fit moulded battery cover", CAD[2][2], "CAD", mv("snap-cover"), ""),
+    ("build machining", DB + "#videos", "Machined brass gyroscope",
+     "Made in NTU's workshop (MA2071 lab): lathe turning, milling, drilling and CNC machining, then deburred and assembled.",
+     "Machining", img("assets/old/poster_a3f63adad848410ba02e0642380f789a.jpg", "Machined brass gyroscope"), "grey"),
+    ("data robotics", "projects/fyp-condition-monitoring.html", "Robot condition monitoring (final-year project)", ENG[0][2], "MATLAB",
+     img("https://raw.githubusercontent.com/vihaankhurana2002-beep/amr-condition-monitoring-lstm/e895e0c4c5d669ef84312b9d5a2c3fd1e835286a/figures/01-baseline-all-features.png", "LSTM torque prediction plot"), "blue"),
+    ("data machining", ENG[1][0], ENG[1][1], ENG[1][2], "Python", img("https://raw.githubusercontent.com/vihaankhurana2002-beep/machining-tool-wear-doe/b17b07e09c5e722aafe1114e660a9a8c008f8b36/results/doe_effects.png", "Milling DOE effects plot"), "blue"),
+    ("data", ENG[2][0], ENG[2][1], ENG[2][2], "Python", img("https://raw.githubusercontent.com/vihaankhurana2002-beep/manufacturing-quality-secom/59d3e95f3669c2821ed80d342d84253bc70cdf72/results/spc_top_sensors.png", "SPC charts of top sensors"), "blue"),
+    ("build", DB + "#icaps", "i-CAPS posture-sensing chair (Bronze Prize)",
+     "International capstone in Korea with a Jeju National University team; my part was ergonomic design and electronics.",
+     "Team design", img("assets/icaps/chair_cutout.jpg", "Posture-sensing chair"), "grey"),
+    ("robotics", DB + "#robotics", "Underwater robot hardware (NTU Mecatron)",
+     "Wiring schematic, cabling and housings for an autonomous underwater vehicle; pool-tested.",
+     "Robotics", img("assets/mecatron/auv_build_poster.png", "Underwater vehicle build"), "grey"),
+    ("robotics", DB + "#videos", "Line-following robot car",
+     "A small mobile robot with its electronics, run on a test track.",
+     "Robotics", img("assets/old/poster_26cc4bcdcfec4e53ba0ecc819f663317.jpg", "Line-following robot car"), "grey"),
+    ("robotics", DB + "#robotics", "Image detection on mobile robots (MAJU Robotics)",
+     "Image detection on TurtleBot and hexapod robots; perovskite solar-cell phone case prototype.",
+     "Robotics", img("assets/old/img_03.jpg", "Image detection testing"), "grey"),
+    ("build", DB + "#videos", "Tabletop football game mechanism",
+     "A mechanical tabletop game built and tested in the workshop.",
+     "Prototype", img("assets/old/poster_d8ba899fb68e49f8baa485d0aff10440.jpg", "Tabletop football game mechanism"), "grey"),
+    ("build", DB + "#photos", "Ergonomic foam models",
+     "Game-controller and handheld form studies shaped in foam and checked against real products.",
+     "Product design", img("assets/old/img_07.jpg", "Foam controller model"), "grey"),
+    ("build", DB + "#photos", "Sculpture: Time Flies at the Seaside",
+     "A sculpture made from watch parts and coins.",
+     "Art &amp; making", img("assets/old/img_05.jpg", "Finished sculpture"), "grey"),
+]
+
+
 def projects():
-    body = f'''<div class="wrap"><div class="crumb">Projects</div>
-<div class="phead"><h1>Projects</h1><p class="lead">CAD work with downloadable models, engineering and data projects with code, and hands-on design work from NTU.</p></div></div>
-<section><div class="wrap"><h2>CAD</h2><p class="sub-h">Each has a 3D model, a dimensioned drawing with GD&amp;T, and STEP files that open in SolidWorks, Fusion 360 or Creo.</p>
-<div class="grid g3">{''.join(cad_card(*c) for c in CAD)}</div></div></section>
-<section><div class="wrap"><h2>Engineering &amp; data</h2><p class="sub-h">Real data, honest results.</p>
-<div class="grid g3">{''.join(eng_card(*e) for e in ENG)}</div></div></section>
-<section><div class="wrap"><h2>Design &amp; build</h2>
-<div class="grid g3">{eng_card('projects/design-and-build.html','Sketches, models and prototypes','Foam ergonomic models, sculpture, electronics prototypes and robotics hardware from NTU.','Hands-on')}
-{eng_card('projects/design-and-build.html#icaps','i-CAPS posture-sensing chair (Bronze Prize)','International capstone in Korea with a Jeju National University team; my part was ergonomic design and electronics.','Team design')}
-{eng_card('projects/design-and-build.html#robotics','Underwater and mobile robots','NTU Mecatron AUV hardware; image detection on TurtleBot and hexapod robots at MAJU Robotics.','Robotics')}</div></div></section>'''
+    cards = "".join(pcard(*x) for x in PROJECTS)
+    body = f"""<div class="wrap"><div class="crumb">Projects</div>
+<div class="phead"><h1>Projects</h1><p class="lead">CAD models you can rotate and download, data projects with code, and hands-on builds from NTU. Pick a filter.</p></div>
+{filter_bar("pgrid", FILTERS)}
+<div class="grid g3" id="pgrid" style="margin-top:18px">{cards}</div></div>
+{FILTER_JS}"""
     page("projects.html", "Projects · Vihaan Khurana", body, "projects", extra_head=MV)
 
 
@@ -376,10 +447,23 @@ VID_CAPTIONS = {
     "26cc4bcdcfec4e53ba0ecc819f663317": "Line-following robot car",
     "b459de23ef654a2c81b53e3a103e7d0b": "Robot car on the test track",
     "598c18b4668843ed9e6ef8de6cdf0040": "Robot car outdoor run",
-    "a3f63adad848410ba02e0642380f789a": "Spinning brass mechanism",
+    "a3f63adad848410ba02e0642380f789a": "Machined brass gyroscope (MA2071 lab): lathe, milling, drilling, CNC",
     "c7061dbeed8d4e739df7faea1127bea4": "Building a prototype in the workshop",
     "7ee2293d3d9e4bf588ef8ed8705e1e12": "Workshop session",
 }
+
+
+GAL_CATS = {
+    "img_07": "models", "img_01": "models", "img_11": "models", "img_14": "models", "img_12": "models", "img_15": "models",
+    "img_06": "electronics", "img_08": "prototypes", "img_02": "robotics", "img_03": "robotics", "img_09": "robotics",
+    "img_10": "robotics electronics", "img_04": "sculpture", "img_05": "sculpture", "img_13": "sculpture",
+    "d8ba899fb68e49f8baa485d0aff10440": "prototypes", "26cc4bcdcfec4e53ba0ecc819f663317": "robotics",
+    "b459de23ef654a2c81b53e3a103e7d0b": "robotics", "598c18b4668843ed9e6ef8de6cdf0040": "robotics",
+    "a3f63adad848410ba02e0642380f789a": "machining", "c7061dbeed8d4e739df7faea1127bea4": "prototypes",
+    "7ee2293d3d9e4bf588ef8ed8705e1e12": "prototypes",
+}
+GAL_FILTERS = [("all", "All"), ("machining", "Machining"), ("robotics", "Robotics"), ("models", "Product models"),
+               ("electronics", "Electronics"), ("prototypes", "Prototypes"), ("sculpture", "Sculpture")]
 
 
 def design_build():
@@ -392,12 +476,12 @@ def design_build():
         f = next((x for x in imgs if x.startswith(k + ".")), None)
         if not f:
             continue
-        figs.append(f'<figure><img loading="lazy" src="../assets/old/{f}" alt="{OLD_CAPTIONS.get(k, "NTU design work")}"><figcaption>{OLD_CAPTIONS.get(k, "NTU design work")}</figcaption></figure>')
+        figs.append(f'<figure data-cats="{GAL_CATS.get(k, "prototypes")}"><img loading="lazy" src="../assets/old/{f}" alt="{OLD_CAPTIONS.get(k, "NTU design work")}"><figcaption>{OLD_CAPTIONS.get(k, "NTU design work")}</figcaption></figure>')
     vids = sorted(vids, key=lambda v: list(VID_CAPTIONS).index(v[4:-4]) if v[4:-4] in VID_CAPTIONS else 99)
     vfigs = []
     for v in vids:
         poster = v.replace("vid_", "poster_").replace(".mp4", ".jpg")
-        vfigs.append(f'<figure><video controls preload="none" playsinline poster="../assets/old/{poster}" src="../assets/old/{v}"></video><figcaption>{VID_CAPTIONS.get(v[4:-4], "Prototype video")}</figcaption></figure>')
+        vfigs.append(f'<figure data-cats="{GAL_CATS.get(v[4:-4], "prototypes")}"><video controls preload="none" playsinline poster="../assets/old/{poster}" src="../assets/old/{v}"></video><figcaption>{VID_CAPTIONS.get(v[4:-4], "Prototype video")}</figcaption></figure>')
     body = f'''<div class="wrap">
 <div class="crumb">Prototypes &amp; Photos</div>
 <div class="phead"><span class="tag grey">Hands-on</span><h1>Prototypes &amp; Photos</h1>
@@ -409,11 +493,12 @@ def design_build():
 <p><b>NTU Mecatron, autonomous underwater vehicle (2023).</b> I drew the vehicle's wiring schematic in EasyEDA: an Arduino Mega 2560 driving eight thruster ESCs, an I2C depth sensor through a 3.3/5 V logic-level converter, an NVIDIA Jetson TX2 for vision, and separate 3S and 4S LiPo supplies for electronics and thrusters. I also owned the external cabling and component housings, and pool-tested the hardware. <a href="../assets/mecatron/mecatron_wiring_schematic_2023.pdf" target="_blank" rel="noopener">View the schematic (PDF)</a></p>
 <div class="figrow"><video controls preload="none" playsinline poster="../assets/mecatron/auv_build_poster.png" src="../assets/mecatron/auv_build.mp4" style="width:100%;border:1px solid var(--line);border-radius:10px;background:#f4f5f7"></video><img src="../assets/old/img_02.jpg" alt="Underwater vehicle hardware"></div>
 <p><b>MAJU Robotics (2023):</b> a perovskite solar-cell phone case prototype, and image detection on TurtleBot and hexapod robots.</p>
-<h2 id="videos" style="margin-top:22px">Videos</h2>
-<div class="gallery" style="margin-top:12px">{''.join(vfigs)}</div>
-<h2 id="photos" style="margin-top:26px">Photos</h2>
-<div class="gallery" style="margin-top:12px">{''.join(figs)}</div>
-</div>'''
+<h2 id="videos" style="margin-top:22px">Videos and photos</h2>
+<p class="sub-h" id="photos">Pick a filter. <a href="../projects.html#cad">CAD models are on the Projects page &rarr;</a></p>
+{filter_bar("dgal", GAL_FILTERS)}
+<div class="gallery" id="dgal" style="margin-top:12px">{''.join(vfigs)}{''.join(figs)}</div>
+</div>
+{FILTER_JS}'''
     page("projects/design-and-build.html", "Prototypes & Photos · Vihaan Khurana", body, "protos")
 
 
