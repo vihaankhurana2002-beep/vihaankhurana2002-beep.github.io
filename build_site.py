@@ -41,11 +41,11 @@ def nav(depth, active):
 <li><a class="item{a('projects')}" href="{p}projects.html">Projects &#9662;</a>
   <div class="sub">
    <a href="{p}projects.html#all">All projects</a>
-   <a href="{p}projects.html#cad">CAD</a>
    <a href="{p}projects.html#data">Data &amp; code</a>
    <a href="{p}projects.html#build">Design &amp; build</a>
    <a href="{p}projects.html#robotics">Robotics</a>
    <a href="{p}projects.html#machining">Machining</a>
+   <a href="{p}projects.html#cad">CAD</a>
   </div></li>
 <li><a class="item{a('protos')}" href="{p}projects/design-and-build.html">Prototypes &amp; Photos &#9662;</a>
   <div class="sub">
@@ -190,7 +190,7 @@ def home():
     page("index.html", "Vihaan Khurana · Mechanical Engineer", body, "home", extra_head=MV)
 
 
-FILTERS = [("all", "All"), ("cad", "CAD"), ("data", "Data &amp; code"), ("build", "Design &amp; build"), ("robotics", "Robotics"), ("machining", "Machining")]
+FILTERS = [("all", "All"), ("data", "Data &amp; code"), ("build", "Design &amp; build"), ("robotics", "Robotics"), ("machining", "Machining"), ("cad", "CAD")]
 FILTER_JS = """<script>
 (function(){
  function apply(k){
@@ -235,9 +235,6 @@ def mv(glb):
 
 DB = "projects/design-and-build.html"
 PROJECTS = [
-    ("cad", "projects/cycloidal-gearbox.html", "Cycloidal gearbox, 11:1", CAD[0][2], "CAD", mv("cycloidal-gearbox"), ""),
-    ("cad", "projects/bracket.html", "Machined bearing bracket", CAD[1][2], "CAD", mv("bracket"), ""),
-    ("cad", "projects/snap-fit-cover.html", "Snap-fit moulded battery cover", CAD[2][2], "CAD", mv("snap-cover"), ""),
     ("build machining", DB + "#videos", "Machined brass gyroscope",
      "Made in NTU's workshop (MA2071 lab): lathe turning, milling, drilling and CNC machining, then deburred and assembled.",
      "Machining", img("assets/old/poster_a3f63adad848410ba02e0642380f789a.jpg", "Machined brass gyroscope"), "grey"),
@@ -266,6 +263,9 @@ PROJECTS = [
     ("build", DB + "#photos", "Sculpture: Time Flies at the Seaside",
      "A sculpture made from watch parts and coins.",
      "Art &amp; making", img("assets/old/img_05.jpg", "Finished sculpture"), "grey"),
+    ("cad", "projects/cycloidal-gearbox.html", "Cycloidal gearbox, 11:1", CAD[0][2], "CAD", mv("cycloidal-gearbox"), ""),
+    ("cad", "projects/bracket.html", "Machined bearing bracket", CAD[1][2], "CAD", mv("bracket"), ""),
+    ("cad", "projects/snap-fit-cover.html", "Snap-fit moulded battery cover", CAD[2][2], "CAD", mv("snap-cover"), ""),
 ]
 
 
