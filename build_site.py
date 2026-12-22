@@ -15,7 +15,7 @@ CAD = [
     ("cycloidal-gearbox", "Cycloidal gearbox, 11:1",
      "A compact two-disc cycloidal reducer for a robot joint: cycloid profile from its equation, bearing fits, interference-checked assembly."),
     ("bracket", "Machined bearing bracket",
-     "A CNC-milled 6061 aluminium bracket for a 608 bearing, drawn to production standard with GD&T."),
+     "A 6061 aluminium bracket for a 608 bearing, designed for 3-axis CNC milling, with a dimensioned drawing."),
     ("snap-fit-cover", "Snap-fit moulded battery cover",
      "An ABS battery door designed for injection moulding: draft, even walls, ribs, a cantilever snap-fit and a tolerance stack-up."),
 ]
@@ -295,7 +295,8 @@ def cad_page(slug, title, lead, glb, imgs, spec_rows, design_html, gdt_rows, fil
 <div class="figrow two"><a href="../files/{glb}/{DWG[glb]}.pdf" target="_blank" rel="noopener"><img src="../assets/cad/{glb}-drawing.png" alt="{title} drawing"><span>Drawing (PDF)</span></a><img src="../assets/cad/{glb}-render.png" alt="{title} render"></div>
 <div class="cols">
  <div>{design_html}
-  <h3 style="margin-top:22px">Drawing and GD&amp;T</h3>
+  <h3 style="margin-top:22px">Tolerance plan (GD&amp;T)</h3>
+  <p>The drawing gives the main dimensions. These are the tolerances planned for the next revision; they are not on the drawing yet.</p>
   <table class="spec"><tr><th>Feature</th><th>Callout</th><th>Why</th></tr>{gdt}</table>
  </div>
  <div>
@@ -314,7 +315,7 @@ DWG = {"cycloidal-gearbox": "cycloidal_gearbox_drawing", "bracket": "bearing_bra
 
 def gearbox_page():
     design = '''<h3>What it is</h3>
-<p>A cycloidal drive turns a fast input into a slow, high-torque output in a short, stiff package, which is why robot arms use them in their joints. An eccentric cam on the input shaft makes a lobed disc wobble around a ring of 12 pins. Each turn of the input moves the disc back by one lobe, so the output turns 1/11 of a turn the other way: an 11:1 reduction in a gearbox only about 35 mm tall.</p>
+<p>A cycloidal drive turns a fast input into a slow, high-torque output in a short, stiff package, which is why robot arms use them in their joints. An eccentric cam on the input shaft makes a lobed disc wobble around a ring of 12 pins. Each turn of the input moves the disc back by one lobe, so the output turns 1/11 of a turn the other way: an 11:1 reduction in a gearbox 41.5 mm long, including the shafts.</p>
 <h3>Design decisions</h3>
 <ul>
 <li><b>Profile from the equation, not by eye.</b> The 11-lobe disc is generated from the cycloid equations (pin circle radius R = 40 mm, pin radius 3 mm, eccentricity e = 1.5 mm, 12 pins), with the pin radius offset by 0.15 mm so the disc does not bind.</li>
@@ -326,18 +327,14 @@ def gearbox_page():
     spec = [("Ratio", "11 : 1 (output turns opposite to input)"), ("Ring pins", "12 &times; &Oslash;6 mm on &Oslash;80 mm"),
             ("Eccentricity", "1.5 mm"), ("Discs", "2 &times; 7 mm, 11 lobes, 180&deg; apart"),
             ("Bearings", "6804 (20 &times; 32 &times; 7) on each cam"), ("Output", "6 &times; &Oslash;6 pins through &Oslash;9 holes on &Oslash;52"),
-            ("Envelope", "&Oslash;112 &times; ~35 mm"), ("Material", "Discs and pins: steel or PETG for a printed prototype")]
+            ("Envelope", "&Oslash;112 &times; 41.5 mm, including shafts"), ("Material", "Discs and pins: steel or PETG for a printed prototype")]
     gdt = [("Disc bearing bore &Oslash;32", "&Oslash;32 H7; datum A", "Press fit for the 6804 outer ring"),
            ("Cam &Oslash;20", "&Oslash;20 k6", "Light interference with the bearing inner ring"),
            ("6&times; output holes &Oslash;9", "Position &Oslash;0.03 to A", "Uneven holes would load one pin"),
            ("12&times; pin holes in ring", "Position &Oslash;0.02 to the housing bore", "Pin circle sets backlash"),
            ("Disc faces", "Parallelism 0.02", "Stops the two discs rubbing")]
-    files = [("cycloidal-gearbox/cycloidal_gearbox_drawing.pdf", "Assembly drawing (PDF)", "400 KB"),
-             ("cycloidal-gearbox/cycloidal_gearbox_assembly.step", "Full assembly (STEP)", "6 MB"),
-             ("cycloidal-gearbox/disc_1.step", "Cycloid disc (STEP)", "3 MB"),
-             ("cycloidal-gearbox/housing.step", "Housing (STEP)", "30 KB"),
-             ("cycloidal-gearbox/output_plate.step", "Output plate (STEP)", "40 KB"),
-             ("cycloidal-gearbox/input_shaft.step", "Input shaft with cams (STEP)", "25 KB")]
+    files = [("cycloidal-gearbox/cycloidal_gearbox_drawing.pdf", "Assembly drawing (PDF)", "760 KB"),
+             ("cycloidal-gearbox/cycloidal_gearbox_assembly.step", "Full assembly, all parts (STEP)", "2.4 MB")]
     cad_page("cycloidal-gearbox", "Cycloidal gearbox, 11:1",
              "A compact two-disc cycloidal reducer for a robot joint, designed from the cycloid equation and checked for clashes.",
              "cycloidal-gearbox", ["cycloidal-gearbox-disc.png"], spec, design, gdt, files, WIP)
@@ -345,7 +342,7 @@ def gearbox_page():
 
 def bracket_page():
     design = '''<h3>What it is</h3>
-<p>An L-shaped aluminium bracket that holds a 608 bearing for a shaft, bolted to a plate with four M6 screws. Simple on purpose: the point is a drawing a machinist could quote and make without asking a question.</p>
+<p>An L-shaped aluminium bracket that holds a 608 bearing for a shaft, bolted to a plate with four M6 screws. Simple on purpose: the point is choosing the right fits, clearances and datums.</p>
 <h3>Design decisions</h3>
 <ul>
 <li><b>Datums follow how it is held and used.</b> A = the bolted base face, B = the back of the upright, C = one side face. The bore is located from the faces that locate the part in the machine.</li>
@@ -362,9 +359,9 @@ def bracket_page():
            ("&Oslash;22 bore", "&Oslash;22 H7, position &Oslash;0.02 to A|B|C, Ra 1.6", "Bearing fit and shaft location"),
            ("4&times; &Oslash;6.6 thru", "Position &Oslash;0.2 to A|B|C", "Bolts always fit"),
            ("4&times; M4-6H", "Position &Oslash;0.1 to A|B|C", "Bearing cover lines up")]
-    files = [("bracket/bearing_bracket_drawing.pdf", "Drawing (PDF)", "80 KB"), ("bracket/bearing_bracket.step", "Bracket (STEP)", "100 KB"), ("bracket/bearing_bracket.stl", "Bracket (STL)", "160 KB")]
+    files = [("bracket/bearing_bracket_drawing.pdf", "Drawing (PDF)", "750 KB"), ("bracket/bearing_bracket.step", "Bracket (STEP)", "35 KB")]
     cad_page("bracket", "Machined bearing bracket",
-             "A CNC-milled 6061 aluminium bracket for a 608 bearing, drawn to production standard with GD&amp;T.",
+             "A 6061 aluminium bracket for a 608 bearing, designed for 3-axis CNC milling, with a dimensioned drawing.",
              "bracket", [], spec, design, gdt, files, WIP)
 
 
@@ -388,10 +385,8 @@ def cover_page():
            ("Hook catch face", "8.4 &plusmn;0.10 from A", "Sets the latch play (stack-up)"),
            ("Skirt outline", "Profile 0.20 to A|B", "Drop-in fit in the opening"),
            ("Snap beam", "1.4 &plusmn;0.05 thick", "Thickness drives strain and force")]
-    files = [("snap-cover/battery_cover_drawing.pdf", "Drawing (PDF)", "75 KB"),
-             ("snap-cover/cover_assembly.step", "Cover + deck assembly (STEP)", "300 KB"),
-             ("snap-cover/battery_cover.step", "Battery cover (STEP)", "270 KB"),
-             ("snap-cover/mating_frame.step", "Mating deck (STEP)", "30 KB")]
+    files = [("snap-cover/battery_cover_drawing.pdf", "Assembly drawing (PDF)", "720 KB"),
+             ("snap-cover/cover_assembly.step", "Cover + deck assembly (STEP)", "125 KB")]
     cad_page("snap-fit-cover", "Snap-fit moulded battery cover",
              "An ABS battery door designed for injection moulding: draft, even walls, ribs, a cantilever snap-fit sized by strain, and a latch tolerance stack-up.",
              "snap-cover", ["snap-cover-underside.png"], spec, design, gdt, files, WIP)
