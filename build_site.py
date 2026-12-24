@@ -108,7 +108,7 @@ def eng_card(href, title, blurb, tool, p=""):
 
 # ------------------------------------------------------------------ home
 EXPERIENCE = [
-    ("ASM International", "Manufacturing Design Intern", "Jan 2024 – Jun 2024", "Singapore · semiconductor equipment",
+    ("ASM International", "Manufacturing Intern", "Jan 2024 – Jun 2024", "Singapore · semiconductor equipment",
      ["Wrote assembly manuals, working from engineering drawings, that technicians follow to build the machines, with cleanroom visits.",
       "Set up Excel lookup formulas so supervisors could check part quantities without manual counts."]),
     ("NTU Mecatron (autonomous underwater vehicle team)", "Hardware Team Member", "Aug 2023 – Dec 2023", "Singapore · SAUVC competition",
@@ -131,7 +131,7 @@ def home():
 <div class="wrap hero">
  <div class="eyebrow">Mechanical engineer &middot; NTU Singapore, 2025</div>
  <h1>Vihaan Khurana</h1>
- <p class="lead">I design mechanical parts and assemblies, and use data to make manufacturing better. Internships in manufacturing design at ASM and data science at HP; projects in CAD, machining, quality and robot condition monitoring.</p>
+ <p class="lead">I design mechanical parts and assemblies, and use data to make manufacturing better. Internships in manufacturing at ASM and data science at HP; projects in CAD, machining, quality and robot condition monitoring.</p>
  <div class="actions">
   <a class="btn primary" href="{RESUME}" target="_blank" rel="noopener">Download resume (PDF)</a>
   <a class="btn" href="projects.html">See projects</a>
