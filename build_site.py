@@ -55,6 +55,7 @@ def nav(depth, active):
   </div></li>
 <li><a class="item" href="{GITHUB}" target="_blank" rel="noopener">GitHub &#9662;</a>
   <div class="sub">
+   <a href="{GITHUB}/injection-mould-cooling-study" target="_blank" rel="noopener">Injection mould cooling study</a>
    <a href="{GITHUB}/manufacturing-quality-secom" target="_blank" rel="noopener">Manufacturing quality (SECOM)</a>
    <a href="{GITHUB}/machining-tool-wear-doe" target="_blank" rel="noopener">Milling tool wear DOE</a>
    <a href="{GITHUB}/amr-condition-monitoring-lstm" target="_blank" rel="noopener">Robot condition monitoring (FYP)</a>
@@ -235,6 +236,9 @@ def mv(glb):
 
 DB = "projects/design-and-build.html"
 PROJECTS = [
+    ("cad build", "projects/injection-mould.html", "Injection mould design and cooling study",
+     "A mould for my own 3D-printed box, modelled in Fusion 360. Watch 8 cooling designs make the same part.",
+     "CAD", img("assets/mould/machines_still.png", "Moulding machine with the mould cut open"), ""),
     ("build machining", DB + "#videos", "Machined brass gyroscope",
      "Made in NTU's workshop (MA2071 lab): lathe turning, milling, drilling and CNC machining, then deburred and assembled.",
      "Machining", img("assets/old/poster_a3f63adad848410ba02e0642380f789a.jpg", "Machined brass gyroscope"), "grey"),
@@ -392,6 +396,45 @@ def cover_page():
              "snap-cover", ["snap-cover-underside.png"], spec, design, gdt, files, WIP)
 
 
+def mould_page():
+    repo = f"{GITHUB}/injection-mould-cooling-study"
+    body = f'''<div class="wrap">
+<div class="crumb"><a href="../projects.html">Projects</a> / CAD</div>
+<div class="phead"><span class="tag">CAD</span><h1>Injection mould design and cooling study</h1>
+<p class="lead">I had 3D-printed a box for a posture-sensing chair. Here I modelled a mould to make a version of it by injection moulding, then compared 8 ways of cooling it.</p></div>
+<h2 style="margin-top:26px">Which design makes boxes fastest?</h2>
+<p>Each machine makes the same box. Only the cooling design changes. The mould can open only once the box is cool enough.</p>
+<iframe id="sim" src="../files/injection-mould/machines.html?embed" title="Animation of moulding machines with different cooling designs" style="width:100%;height:1150px;border:0;display:block"></iframe>
+<p class="hint">The temperatures and times come from a 3D heat simulation. The machine is only an illustration, and no mould was made.</p>
+<div class="cols" style="margin-top:24px"><div>
+<h3>What I found</h3>
+<ul>
+<li><b>Drilled water holes beat the 3D-printed loop.</b> Printed steel carries heat less well.</li>
+<li><b>The four screw posts are the slowest part to cool,</b> not the walls.</li>
+<li><b>Suggested changes:</b> thinner posts (5 to 4.5 mm) and water holes 6.5 mm deeper cut the simulated cooling time by 21%.</li>
+<li><b>Copper alloy pins were faster still,</b> but they cost more and wear faster than steel.</li>
+</ul>
+<h3>Who did what</h3>
+<p>I modelled the box, the mould and the drawing in Fusion 360, and chose thinner screw posts as the main fix. The heat simulator and the animation were developed by AI.</p>
+<h3>Limits</h3>
+<p>It covers heat only, not plastic flow, warping or strength. Thinner posts are weaker, so they would need a screw test. The CAD files and drawing show the first design, before the suggested changes.</p>
+</div><div>
+<div class="box"><h3>Time until the box is cool enough</h3><table class="spec">
+<tr><th>No water in the core</th><td>39.5 s</td></tr>
+<tr><th>3D-printed loop</th><td>24.5 s</td></tr>
+<tr><th>Drilled holes (first design)</th><td>22.8 s</td></tr>
+<tr><th>Drilled + suggested changes</th><td><b>18.1 s</b></td></tr></table></div>
+<div class="box files" style="margin-top:16px"><h3>Files</h3><a href="../files/injection-mould/core_insert_drawing.pdf" target="_blank" rel="noopener">Core insert drawing <span>PDF</span></a><a href="{repo}" target="_blank" rel="noopener">CAD files and code <span>GitHub</span></a></div>
+</div></div>
+<div class="figrow two" style="margin-top:24px"><img src="../assets/mould/box_and_mould.png" alt="The box, and the mould core and cavity"><img src="../assets/mould/two_ways_to_cool.png" alt="Drilled water holes and a loop channel, cut open"></div>
+</div>
+<script>
+(function(){{var f=document.getElementById('sim');function fit(){{try{{var d=f.contentDocument.querySelector('main');new ResizeObserver(function(){{f.style.height=Math.ceil(d.getBoundingClientRect().height)+8+'px'}}).observe(d)}}catch(e){{}}}}
+f.addEventListener('load',fit);if(f.contentDocument&&f.contentDocument.readyState==='complete')fit();}})();
+</script>'''
+    page("projects/injection-mould.html", "Injection mould design and cooling study · Vihaan Khurana", body, "projects", desc="An injection mould modelled in Fusion 360, with 8 cooling designs compared in a 3D heat simulation.")
+
+
 def fyp_page():
     body = f'''<div class="wrap">
 <div class="crumb"><a href="../projects.html">Projects</a> / Engineering &amp; data</div>
@@ -498,6 +541,6 @@ def design_build():
 
 
 if __name__ == "__main__":
-    home(); projects(); gearbox_page(); bracket_page(); cover_page(); fyp_page(); design_build()
+    home(); projects(); gearbox_page(); bracket_page(); cover_page(); mould_page(); fyp_page(); design_build()
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
     print("built")
