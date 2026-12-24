@@ -406,6 +406,14 @@ def mould_page():
 <p>Eight machines make the same box. Only the cooling design changes. The mould can open only once the box is cool enough.</p>
 <iframe id="sim" src="../files/injection-mould/machines.html?embed&amp;v=2" title="Animation of moulding machines with different cooling designs" style="width:100%;height:1150px;border:0;display:block"></iframe>
 <p class="hint">The temperatures and times come from a 3D heat simulation. The machine is only an illustration, shown at 4 times real speed, and no mould was made. The dashed feed channel leads to the gate on the long side of the box, which this cut does not pass through.</p>
+<h2 style="margin-top:34px">See the designs in 3D</h2>
+<p>Turn the parts yourself: whole, see-through and cut in half. It shows the core with no water, the 3D-printed loop, the drilled holes, and the suggested changes.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+<a href="../files/injection-mould/designs_3d.html" style="color:inherit"><img src="../assets/mould/cut_loop.png" alt="Mould cut in half, with a water loop under the box" style="width:100%;height:auto;display:block;border-radius:8px"><b style="display:block;margin-top:8px">3D-printed loop</b>24.5 s to cool</a>
+<a href="../files/injection-mould/designs_3d.html" style="color:inherit"><img src="../assets/mould/cut_drilled.png" alt="Mould cut in half, with three upright water holes" style="width:100%;height:auto;display:block;border-radius:8px"><b style="display:block;margin-top:8px">Drilled holes, first design</b>22.8 s to cool</a>
+<a href="../files/injection-mould/designs_3d.html" style="color:inherit"><img src="../assets/mould/cut_suggested.png" alt="Mould cut in half, with the water holes closer to the box" style="width:100%;height:auto;display:block;border-radius:8px"><b style="display:block;margin-top:8px">Drilled holes, suggested changes</b>18.1 s to cool</a>
+</div>
+<p style="margin-top:12px"><a class="btn small" href="../files/injection-mould/designs_3d.html">Open the 3D view</a></p>
 <div class="cols" style="margin-top:24px"><div>
 <h3>What I found</h3>
 <ul>
