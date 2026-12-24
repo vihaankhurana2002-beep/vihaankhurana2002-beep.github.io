@@ -238,7 +238,7 @@ DB = "projects/design-and-build.html"
 PROJECTS = [
     ("cad build", "projects/injection-mould.html", "Injection mould design and cooling study",
      "A mould for my own 3D-printed box, modelled in Fusion 360. Watch 8 cooling designs make the same part.",
-     "CAD", img("assets/mould/machines_still.png", "Moulding machine with the mould cut open"), ""),
+     "CAD", img("assets/mould/machines_still.png?v=2", "Moulding machine with the mould cut open"), ""),
     ("build machining", DB + "#videos", "Machined brass gyroscope",
      "Made in NTU's workshop (MA2071 lab): lathe turning, milling, drilling and CNC machining, then deburred and assembled.",
      "Machining", img("assets/old/poster_a3f63adad848410ba02e0642380f789a.jpg", "Machined brass gyroscope"), "grey"),
@@ -404,7 +404,7 @@ def mould_page():
 <p class="lead">I had 3D-printed a box for a posture-sensing chair. Here I modelled a mould to make a version of it by injection moulding, then compared 8 ways of cooling it.</p></div>
 <h2 style="margin-top:26px">Which design makes boxes fastest?</h2>
 <p>Eight machines make the same box. Only the cooling design changes. The mould can open only once the box is cool enough.</p>
-<iframe id="sim" src="../files/injection-mould/machines.html?embed" title="Animation of moulding machines with different cooling designs" style="width:100%;height:1150px;border:0;display:block"></iframe>
+<iframe id="sim" src="../files/injection-mould/machines.html?embed&amp;v=2" title="Animation of moulding machines with different cooling designs" style="width:100%;height:1150px;border:0;display:block"></iframe>
 <p class="hint">The temperatures and times come from a 3D heat simulation. The machine is only an illustration, shown at 4 times real speed, and no mould was made. The dashed feed channel leads to the gate on the long side of the box, which this cut does not pass through.</p>
 <div class="cols" style="margin-top:24px"><div>
 <h3>What I found</h3>
