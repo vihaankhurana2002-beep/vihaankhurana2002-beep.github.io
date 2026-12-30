@@ -56,6 +56,7 @@ def nav(depth, active):
 <li><a class="item" href="{GITHUB}" target="_blank" rel="noopener">GitHub &#9662;</a>
   <div class="sub">
    <a href="{GITHUB}/injection-mould-cooling-study" target="_blank" rel="noopener">Injection mould cooling study</a>
+   <a href="{GITHUB}/shuttlecock-gripper" target="_blank" rel="noopener">Shuttlecock gripper</a>
    <a href="{GITHUB}/manufacturing-quality-secom" target="_blank" rel="noopener">Manufacturing quality (SECOM)</a>
    <a href="{GITHUB}/machining-tool-wear-doe" target="_blank" rel="noopener">Milling tool wear DOE</a>
    <a href="{GITHUB}/amr-condition-monitoring-lstm" target="_blank" rel="noopener">Robot condition monitoring (FYP)</a>
@@ -252,6 +253,9 @@ PROJECTS = [
     ("robotics", DB + "#robotics", "Underwater robot hardware (NTU Mecatron)",
      "Wiring schematic, cabling and housings for an autonomous underwater vehicle; pool-tested.",
      "Robotics", img("assets/mecatron/auv_build_poster.png", "Underwater vehicle build"), "grey"),
+    ("cad robotics", "projects/shuttlecock-gripper.html", "Robot gripper for shuttlecocks",
+     "3D-printable fingers for an open-source robot arm, modelled in Fusion 360, that hold a shuttlecock by its cork.",
+     "CAD", img("assets/gripper/card.png", "Robot gripper holding a shuttlecock"), ""),
     ("robotics", DB + "#videos", "Line-following robot car",
      "A small mobile robot with its electronics, run on a test track.",
      "Robotics", img("assets/old/poster_26cc4bcdcfec4e53ba0ecc819f663317.jpg", "Line-following robot car"), "grey"),
@@ -443,6 +447,44 @@ f.addEventListener('load',fit);if(f.contentDocument&&f.contentDocument.readyStat
     page("projects/injection-mould.html", "Injection mould design and cooling study · Vihaan Khurana", body, "projects", desc="An injection mould modelled in Fusion 360, with 8 cooling designs compared in a 3D heat simulation.")
 
 
+def gripper_page():
+    repo = f"{GITHUB}/shuttlecock-gripper"
+    body = f'''<div class="wrap">
+<div class="crumb"><a href="../projects.html">Projects</a> / CAD</div>
+<div class="phead"><span class="tag">CAD</span><h1>Robot gripper for shuttlecocks</h1>
+<p class="lead">I play badminton, and picking up shuttles after practice is a chore. So I designed new fingers for an open-source robot arm, the SO-101, that hold a shuttlecock by its cork and stay clear of the feathers.</p></div>
+<div class="figrow two" style="margin-top:24px"><img src="../assets/gripper/holding.png" alt="Gripper holding a shuttlecock by its cork"><img src="../assets/gripper/closeup.png" alt="Cork seated in two V-shaped pads"></div>
+<div class="cols" style="margin-top:24px"><div>
+<h3>The problem</h3>
+<p>A shuttlecock weighs about 5 g and needs only about 0.1 N of grip. The arm's motor can push with far more than that. The fingers have to be gentle on the shuttle and still survive the motor.</p>
+<h3>What I chose</h3>
+<ul>
+<li><b>Two V-shapes, not a curve.</b> A curve fits one cork size. The V's hold any cork from 25 to 28 mm on four lines.</li>
+<li><b>A 14.7&deg; tilt,</b> because the jaw swings in an arc. It keeps both V's seated on small and large corks.</li>
+<li><b>Soft 1.5 mm pads</b> on the cork, with the feathers 2 mm clear.</li>
+<li><b>The arm's original mounts,</b> so nothing else on the robot changes.</li>
+</ul>
+<h3>Limits</h3>
+<p>This is a design. It has not been printed or tested on a robot yet. The strength check covers the new fingers only, not the original mounts or the joint between them. The motor force would need a limit in software, or it could crush the cork.</p>
+</div><div>
+<div class="box"><h3>Peak stress at full motor torque</h3><table class="spec">
+<tr><th>Moving finger, 4 mm thick</th><td>35.6 MPa, fails</td></tr>
+<tr><th>Moving finger, 8 mm thick</th><td><b>10.6 MPa, passes</b></td></tr>
+<tr><th>Fixed finger, 8 mm thick</th><td>6.5 MPa, passes</td></tr>
+<tr><th>Limit used for printed plastic</th><td>25 MPa</td></tr></table></div>
+<div class="box files" style="margin-top:16px"><h3>Files</h3><a href="../files/shuttlecock-gripper/shuttlecock_gripper_fingers.pdf" target="_blank" rel="noopener">Drawing <span>PDF</span></a><a href="../files/shuttlecock-gripper/shuttlecock_gripper_assembly.step">Assembly <span>STEP</span></a><a href="{repo}" target="_blank" rel="noopener">All CAD files <span>GitHub</span></a></div>
+</div></div>
+<h2 style="margin-top:34px">Does it fit every cork?</h2>
+<p>Shuttle corks are 25 to 28 mm wide. The red dots show where the pads touch.</p>
+<img src="../assets/gripper/fit.png" alt="Fit check on 25 and 28 mm corks" style="width:100%;height:auto;display:block;border-radius:8px">
+<h2 style="margin-top:34px">Is it strong enough?</h2>
+<p>I compared 4 mm and 8 mm fingers with a 2D finite element calculation, at full motor torque.</p>
+<img src="../assets/gripper/strength.png" alt="Stress in 4 mm and 8 mm fingers" style="width:100%;height:auto;display:block;border-radius:8px">
+<p class="hint">Based on the SO-101 arm by TheRobotStudio (Apache 2.0). The original mounting parts are theirs; the fingers and pads are mine.</p>
+</div>'''
+    page("projects/shuttlecock-gripper.html", "Robot gripper for shuttlecocks · Vihaan Khurana", body, "projects", desc="3D-printable gripper fingers for the open-source SO-101 robot arm, modelled in Fusion 360 to hold a shuttlecock by its cork.")
+
+
 def fyp_page():
     body = f'''<div class="wrap">
 <div class="crumb"><a href="../projects.html">Projects</a> / Engineering &amp; data</div>
@@ -549,6 +591,6 @@ def design_build():
 
 
 if __name__ == "__main__":
-    home(); projects(); gearbox_page(); bracket_page(); cover_page(); mould_page(); fyp_page(); design_build()
+    home(); projects(); gearbox_page(); bracket_page(); cover_page(); mould_page(); gripper_page(); fyp_page(); design_build()
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
     print("built")
