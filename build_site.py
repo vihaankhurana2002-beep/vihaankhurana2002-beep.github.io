@@ -256,6 +256,12 @@ PROJECTS = [
     ("cad robotics", "projects/shuttlecock-gripper.html", "Robot gripper for shuttlecocks",
      "3D-printable fingers for an open-source robot arm, modelled in Fusion 360, that hold a shuttlecock by its cork.",
      "CAD", img("assets/gripper/card.png", "Robot gripper holding a shuttlecock"), ""),
+    ("cad build", "projects/swing-sensor-case.html", "Clip-on case for a badminton swing sensor",
+     "A 12.5 g case and clip for a motion sensor on a racket: snap-fits, a hinged strap and a costed parts list.",
+     "CAD", img("assets/sensor-case/on_racket.png", "Sensor case clipped on a racket shaft"), ""),
+    ("robotics data", f"{GITHUB}/box-sorting-line-plc", "Box-sorting line (PLC)",
+     "A ladder program that sorts tall and short boxes on a conveyor, with an emergency stop, jam alarm and counters. Tested in OpenPLC.",
+     "PLC", img("assets/sorting/ladder.jpg", "Ladder program running in OpenPLC"), "blue"),
     ("robotics", DB + "#videos", "Line-following robot car",
      "A small mobile robot with its electronics, run on a test track.",
      "Robotics", img("assets/old/poster_26cc4bcdcfec4e53ba0ecc819f663317.jpg", "Line-following robot car"), "grey"),
@@ -485,6 +491,45 @@ def gripper_page():
     page("projects/shuttlecock-gripper.html", "Robot gripper for shuttlecocks · Vihaan Khurana", body, "projects", desc="3D-printable gripper fingers for the open-source SO-101 robot arm, modelled in Fusion 360 to hold a shuttlecock by its cork.")
 
 
+def sensor_page():
+    repo = f"{GITHUB}/badminton-swing-sensor-case"
+    body = f'''<div class="wrap">
+<div class="crumb"><a href="../projects.html">Projects</a> / CAD</div>
+<div class="phead"><span class="tag">CAD</span><h1>Clip-on case for a badminton swing sensor</h1>
+<p class="lead">A sensor on a racket has to be light, stay put with sweaty hands and open for charging. This case and clip hold a small motion-sensor board and battery, for an estimated 12.5 g in total.</p></div>
+<div class="figrow two" style="margin-top:24px"><img src="../assets/sensor-case/on_racket.png" alt="Case clipped on the racket shaft, just above the cone"><img src="../assets/sensor-case/exploded.png" alt="Exploded view of the lid, board, battery, base, pads and strap"></div>
+<div class="cols" style="margin-top:24px"><div>
+<h3>The main decision: which clip?</h3>
+<p>A push-on C-clip is simpler, but by calculation it turns on the shaft with sweaty hands. A hinged strap with a latch needs two more parts, and it holds. Twisting is harder to stop than sliding, because the weight sits about 10 mm off the shaft.</p>
+<h3>How it goes together</h3>
+<ul>
+<li><b>Lid:</b> two tongues and two snap-fits, so it opens without tools.</li>
+<li><b>Base:</b> holds the battery under the board, with a USB-C opening for charging.</li>
+<li><b>Strap:</b> hinges on a steel pin and clicks shut over soft silicone pads.</li>
+</ul>
+<h3>What I would change next</h3>
+<ul>
+<li><b>A stronger sensor.</b> This board reads up to 16 g, and a hard swing goes well past that.</li>
+<li><b>More room in the snap-fits.</b> They pass by a small margin and need a print test first.</li>
+</ul>
+<h3>Limits</h3>
+<p>This is a design. It has not been printed or tested. The checks are hand calculations with assumed friction, pad stiffness and plastic limits.</p>
+</div><div>
+<div class="box"><h3>Checks</h3><table class="spec">
+<tr><th>Weight (target under 15 g)</th><td><b>12.5 g</b></td></tr>
+<tr><th>Snap-fit strain (limit 2.4%)</th><td>2.1%</td></tr>
+<tr><th>C-clip, twist factor</th><td>0.6, turns</td></tr>
+<tr><th>Hinged strap, twist factor</th><td><b>2.2, holds</b></td></tr>
+<tr><th>Pull it is checked for</th><td>6 N</td></tr></table></div>
+<div class="box files" style="margin-top:16px"><h3>Files</h3><a href="../files/swing-sensor-case/Drawing_base.pdf" target="_blank" rel="noopener">Drawing of the base <span>PDF</span></a><a href="../files/swing-sensor-case/RacketSensorCase_assembly.step">Assembly <span>STEP</span></a><a href="{repo}" target="_blank" rel="noopener">Parts list, build plan and CAD <span>GitHub</span></a></div>
+</div></div>
+<h2 style="margin-top:34px">Inside the case</h2>
+<img src="../assets/sensor-case/sections.png" alt="Cross-sections through the clip, the lid catches and the USB end" style="width:100%;height:auto;display:block;border-radius:8px">
+<p class="hint">Racket sensors are not a new idea: see the University of Virginia and Volante projects credited on GitHub. This case and clip are a new design.</p>
+</div>'''
+    page("projects/swing-sensor-case.html", "Clip-on case for a badminton swing sensor · Vihaan Khurana", body, "projects", desc="A 12.5 g snap-fit case and racket clip for a badminton swing sensor, with weight, snap-fit and clip checks.")
+
+
 def fyp_page():
     body = f'''<div class="wrap">
 <div class="crumb"><a href="../projects.html">Projects</a> / Engineering &amp; data</div>
@@ -591,6 +636,6 @@ def design_build():
 
 
 if __name__ == "__main__":
-    home(); projects(); gearbox_page(); bracket_page(); cover_page(); mould_page(); gripper_page(); fyp_page(); design_build()
+    home(); projects(); gearbox_page(); bracket_page(); cover_page(); mould_page(); gripper_page(); sensor_page(); fyp_page(); design_build()
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
     print("built")
